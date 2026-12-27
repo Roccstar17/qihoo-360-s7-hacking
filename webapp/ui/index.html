@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="sand">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f5f2ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Qihoo 360 S7</title>
+<style>
+  /* Theme 1 (Default): Sand & Weiß — Warm Minimalist / Scandinavian */
+  :root, [data-theme="sand"] {
+    --bg: #f5f2ec;
+    --map-bg: #efeae1;
+    --surface: rgba(255, 254, 252, 0.88);
+    --surface-solid: #ffffff;
+    --surface-2: #f1ece3;
+    --surface-2-solid: #ece6db;
+    --border: rgba(41, 37, 36, 0.09);
+    --text: #1c1917;
+    --muted: #78716c;
+    --accent: #b86b35;
+    --accent-strong: #1c1917;
+    --accent-grad: linear-gradient(135deg, #292524 0%, #1c1917 100%);
+    --primary-shadow: 0 8px 22px rgba(28, 25, 23, 0.18);
+    --pause-grad: linear-gradient(135deg, #c2783e 0%, #a85d26 100%);
+    --green: #2d8a61;
+    --green-soft: rgba(45, 138, 97, 0.12);
+    --amber: #c2783e;
+    --amber-soft: rgba(194, 120, 62, 0.14);
+    --red: #c94a4a;
+    --red-soft: rgba(201, 74, 74, 0.11);
+    --shadow: 0 10px 32px rgba(41, 37, 36, 0.08), 0 2px 6px rgba(41, 37, 36, 0.04);
+    --radius: 22px;
+  }
+
+  /* Theme 2: Pure Weiß — Clean Studio */
+  [data-theme="pure"] {
+    --bg: #f6f8fb;
+    --map-bg: #edf1f7;
+    --surface: rgba(255, 255, 255, 0.88);
+    --surface-solid: #ffffff;
+    --surface-2: #f1f5f9;
+    --surface-2-solid: #e8eef5;
+    --border: rgba(15, 23, 42, 0.08);
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0284c7;
+    --accent-strong: #0284c7;
+    --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    --primary-shadow: 0 8px 22px rgba(14, 165, 233, 0.25);
+    --pause-grad: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --green: #059669;
+    --green-soft: rgba(5, 150, 105, 0.12);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.13);
+    --red: #dc2626;
+    --red-soft: rgba(220, 38, 38, 0.11);
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+
+  /* Theme 3: Graphit — Warm Matte Dark */
+  [data-theme="graphite"] {
+    --bg: #141312;
+    --map-bg: #100f0e;
+    --surface: rgba(28, 26, 24, 0.86);
+    --surface-solid: #1c1a18;
+    --surface-2: rgba(41, 38, 35, 0.85);
+    --surface-2-solid: #292623;
+    --border: rgba(245, 242, 236, 0.10);
+    --text: #f5f2ec;
+    --muted: #a8a29e;
+    --accent: #e08e45;
+    --accent-strong: #e08e45;
+    --accent-grad: linear-gradient(135deg, #e08e45 0%, #c26d27 100%);
+    --primary-shadow: 0 8px 24px rgba(224, 142, 69, 0.28);
+    --pause-grad: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.15);
+    --amber: #e08e45;
+    --amber-soft: rgba(224, 142, 69, 0.16);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.15);
+    --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Theme 4: Mitternacht — Classic Deep Slate */
+  [data-theme="midnight"] {
+    --bg: #090e1a;
+    --map-bg: #070b14;
+    --surface: rgba(15, 23, 42, 0.84);
+    --surface-solid: #111a2e;
+    --surface-2: rgba(30, 41, 59, 0.78);
+    --surface-2-solid: #1b2740;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-strong: #0ea5e9;
+    --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    --primary-shadow: 0 8px 22px rgba(14, 165, 233, 0.32);
+    --pause-grad: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.16);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.16);
+    --shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* Full-screen App Shell */
+  .app {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* Full-bleed Map Canvas */
+  #mapCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: var(--map-bg);
+    touch-action: none;
+    cursor: grab;
+  }
+  #mapCanvas:active { cursor: grabbing; }
+
+  /* Floating Top Bar */
+  .topbar {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    left: 14px;
+    right: 14px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .topbar > * { pointer-events: auto; }
+
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 14px 8px 9px;
+    border-radius: 999px;
+  }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent-grad);
+    display: grid; place-items: center;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    flex-shrink: 0;
+  }
+  .avatar svg { width: 22px; height: 22px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-name { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.01em; }
+  .brand-sub {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.74rem; color: var(--muted); font-weight: 500; margin-top: 2px;
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--red); flex-shrink: 0;
+  }
+  .status-dot.online { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .status-dot.active { background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 1.6s infinite; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.65; }
+  }
+
+  .top-right {
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .stat-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 12px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .bat-icon {
+    position: relative;
+    width: 24px; height: 13px;
+    border: 1.6px solid currentColor;
+    border-radius: 3.5px;
+    padding: 1.5px;
+    display: flex; align-items: center;
+  }
+  .bat-icon::after {
+    content: "";
+    position: absolute; right: -4px; top: 3px;
+    width: 2.2px; height: 5px; border-radius: 0 1.5px 1.5px 0;
+    background: currentColor;
+  }
+  .bat-fill {
+    height: 100%; border-radius: 1.5px;
+    background: var(--green);
+    transition: width 0.4s ease, background 0.3s ease;
+  }
+  .bat-fill.mid { background: var(--amber); }
+  .bat-fill.low { background: var(--red); }
+
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn:active { transform: scale(0.93); }
+  .icon-btn.active { background: var(--accent-strong); color: #fff; border-color: transparent; }
+  .icon-btn svg { width: 19px; height: 19px; }
+
+  /* Floating Map Controls (right side) */
+  .map-tools {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-60%);
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Map Info Chip (bottom-left above dock) */
+  .map-chip {
+    position: absolute;
+    left: 14px;
+    bottom: 148px;
+    z-index: 15;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    display: flex; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .map-chip strong { color: var(--text); font-weight: 600; }
+
+  /* Toast Banner */
+  .toast-banner {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    z-index: 40;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    white-space: nowrap;
+    max-width: 90vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast-banner.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Bottom Control Dock */
+  .dock-wrap {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 0 14px;
+    pointer-events: none;
+  }
+  .dock {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 560px;
+    border-radius: 24px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dock-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    flex: 1.35;
+    height: 48px;
+    border-radius: 15px;
+    border: none;
+    background: var(--accent-grad);
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: var(--primary-shadow);
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-primary.pause-state {
+    background: var(--pause-grad);
+    box-shadow: 0 8px 22px rgba(194, 120, 62, 0.28);
+  }
+
+  /* Theme Swatches in Drawer */
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .theme-card {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 10px; border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text);
+    font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; text-align: left;
+    transition: border-color 0.15s ease, transform 0.1s ease;
+  }
+  .theme-card:hover { border-color: var(--accent); }
+  .theme-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(184, 107, 53, 0.18); }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.12);
+    display: inline-block;
+  }
+
+  .btn-dock {
+    flex: 1;
+    height: 48px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn-dock:hover { border-color: var(--accent); }
+  .btn-dock:active { transform: scale(0.96); }
+  .btn-dock.danger {
+    background: var(--red-soft);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: var(--red);
+    flex: 0 0 auto;
+    padding: 0 13px;
+  }
+  .btn-dock.icon-only {
+    flex: 0 0 48px;
+    padding: 0;
+  }
+  .btn-dock svg, .btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* Segmented Suction Control */
+  .seg-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .seg-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .segmented {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .seg-btn {
+    height: 32px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .seg-btn.active {
+    background: var(--surface-solid);
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Mode Switcher & Manual RC Cockpit */
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .rc-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .rc-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 46px);
+    gap: 5px;
+    touch-action: none;
+  }
+  .rc-btn {
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    transition: transform 0.08s ease, background 0.12s ease;
+  }
+  .rc-btn:active, .rc-btn.pressed {
+    background: var(--accent-strong);
+    color: #fff;
+    border-color: transparent;
+    transform: scale(0.95);
+  }
+  .rc-btn.stop {
+    background: var(--red-soft);
+    color: var(--red);
+    border-color: rgba(201, 74, 74, 0.35);
+  }
+  .rc-controls { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .rc-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rc-tog {
+    flex: 1;
+    min-width: 88px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .rc-tog.on {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  @media (max-width: 460px) {
+    .rc-grid { grid-template-columns: 1fr; justify-items: center; }
+    .rc-controls { width: 100%; }
+  }
+
+  /* Slide-Over Settings / Diagnostics Drawer */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(2, 6, 23, 0.55);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    z-index: 60;
+    width: min(440px, 100vw);
+    background: var(--surface-solid);
+    border-left: 1px solid var(--border);
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+    transform: translateX(105%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    user-select: text;
+  }
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .drawer-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .drawer-head h2 { margin: 0; font-size: 1.04rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Vertical Apple/Roborock-Style Settings Menu */
+  .settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .menu-item:hover { border-color: var(--accent); background: var(--surface-2-solid); }
+  .menu-item:active { transform: scale(0.985); }
+  .menu-ico {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    display: grid; place-items: center;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .menu-ico svg { width: 19px; height: 19px; }
+  .menu-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .menu-title { font-size: 0.9rem; font-weight: 650; letter-spacing: -0.01em; }
+  .menu-sub { font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .menu-chev { color: var(--muted); opacity: 0.7; flex-shrink: 0; }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px 28px;
+  }
+  .dpane { display: none; }
+  .dpane.active { display: block; animation: fadeSlide 0.18s ease; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .box-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn-sm {
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-sm:hover { border-color: var(--accent); }
+  .btn-sm:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sm.pri { background: var(--accent-strong); color: #fff; border-color: transparent; }
+  .btn-sm.good { background: var(--green); color: #fff; border-color: transparent; }
+  .btn-sm.danger { background: var(--red); color: #fff; border-color: transparent; }
+
+  select, input[type="text"], input[type="password"] {
+    background: var(--surface-solid);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+  input[type="range"] { accent-color: var(--accent); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .kpi {
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .kpi .k { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+  .kpi .v { font-size: 0.96rem; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 600;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .badge.ok { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--green); }
+  .badge.warn { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.4); color: var(--amber); }
+
+  .cliff-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .cbar { text-align: center; font-size: 0.72rem; color: var(--muted); }
+  .cbar-track { height: 7px; background: var(--surface-solid); border-radius: 4px; overflow: hidden; margin: 4px 0; border: 1px solid var(--border); }
+  .cbar-fill { height: 100%; background: var(--green); transition: width 0.2s ease; }
+  .cbar-fill.drop { background: var(--amber); }
+
+  .dpad { display: grid; grid-template-columns: repeat(3, 56px); gap: 6px; justify-content: center; margin: 8px 0; }
+  .dpad button { height: 46px; font-size: 1.05rem; }
+
+  .bytes { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 5px; }
+  .byte { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 7px; padding: 4px; text-align: center; font-family: ui-monospace, monospace; }
+  .byte.changed { border-color: var(--amber); background: var(--amber-soft); }
+  .bidx { font-size: 0.58rem; color: var(--muted); }
+  .bhex { font-size: 0.82rem; font-weight: 700; color: var(--green); }
+  .bdec { font-size: 0.62rem; color: var(--muted); }
+
+  .lcm-list { display: grid; gap: 5px; font-family: ui-monospace, monospace; font-size: 0.74rem; }
+  .lcm-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface-solid); padding: 6px 9px; border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 520px) {
+    .hide-sm { display: none; }
+    .map-chip { bottom: 152px; font-size: 0.7rem; }
+    .btn-dock { font-size: 0.78rem; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Full-bleed Interactive Map / Radar Canvas -->
+  <canvas id="mapCanvas"></canvas>
+
+  <!-- Floating Top Header -->
+  <header class="topbar">
+    <div class="brand-pill glass">
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="9.5" r="2.6" fill="#fff"/>
+          <path d="M9 16h6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Qihoo 360 S7</span>
+        <span class="brand-sub">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusTxt">Verbinde…</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <div class="stat-pill glass" id="batPill" title="Batteriespannung">
+        <span class="bat-icon"><span class="bat-fill" id="batFill" style="width:50%"></span></span>
+        <span id="batTxt">--%</span>
+      </div>
+      <div class="stat-pill glass hide-sm" id="wifiPill" title="WLAN-Signal">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>
+        </svg>
+        <span id="wifiTxt">--</span>
+      </div>
+      <button class="icon-btn active" id="btnVoiceToggle" onclick="toggleVoice()" title="Sprachausgabe ein-/ausschalten">
+        <svg id="icoVoice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" title="Design-Look wechseln (Sand / Pure / Graphit / Mitternacht)">
+        <svg id="icoTheme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="13.5" cy="6.5" r="1.5" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.5" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1.5" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1.5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" onclick="openDrawer()" title="Einstellungen & Diagnose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner glass" id="toastBanner"></div>
+
+  <!-- Floating Map Controls -->
+  <div class="map-tools">
+    <button class="icon-btn" onclick="zoomBy(1.25)" title="Hineinzoomen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="icon-btn" onclick="zoomBy(0.8)" title="Herauszoomen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+    </button>
+    <button class="icon-btn" onclick="resetCamera()" title="Ansicht zentrieren">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </button>
+    <button class="icon-btn active" id="btnTrail" onclick="toggleTrail()" title="Fahrspur ein-/ausblenden">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c2-6 6-6 8 0s6 6 8-6"/></svg>
+    </button>
+    <button class="icon-btn" id="btnZoneRoom" onclick="toggleDrawMode('room')" title="Raum / Bereich beschriften (nur Anzeige)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    </button>
+    <button class="icon-btn" id="btnZoneClean" onclick="toggleDrawMode('clean')" title="Reinigungszone auf Karte aufziehen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 3"/></svg>
+    </button>
+    <button class="icon-btn" id="btnZoneNoGo" onclick="toggleDrawMode('nogo')" title="Sperrzone auf Karte zeichnen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg>
+    </button>
+    <button class="icon-btn" id="btnSaveMap" onclick="saveMapNow()" title="Aktuelle Karte dauerhaft speichern">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    </button>
+    <button class="icon-btn" id="btnModeSwitch" onclick="toggleCanvasView()" title="Zwischen 2D-Karte und Lidar-Radar wechseln">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="4" opacity="0.5"/></svg>
+    </button>
+  </div>
+
+  <!-- Map Info Pill -->
+  <div class="map-chip glass" id="mapChip">
+    <strong id="chipTitle">2D SLAM-Karte</strong>
+    <span id="chipMeta">Warte auf Karte…</span>
+  </div>
+
+  <!-- Floating Zone Action Bar (visible when drawing or a clean zone is pending) -->
+  <div id="zoneBar" class="glass" style="display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:164px;z-index:25;padding:7px 10px;border-radius:999px;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw;">
+    <button class="btn-sm good" id="btnRunZone" onclick="runSelectedZone()" style="display:none;">▶ Zone reinigen</button>
+    <button class="btn-sm" id="btnManageLabels" onclick="openRoomManager()" style="display:none;">Räume &amp; Zonen verwalten</button>
+    <button class="btn-sm" onclick="cancelDrawMode()">Fertig</button>
+  </div>
+
+  <!-- Floating Bottom Action Dock -->
+  <div class="dock-wrap">
+    <div class="dock glass">
+      <!-- Switch between Automatic & Manual RC Control -->
+      <div class="mode-switch">
+        <button class="seg-btn active" id="viewAutoBtn" onclick="setControlView('auto')">Automatik</button>
+        <button class="seg-btn" id="viewManualBtn" onclick="setControlView('manual')">🎮 Manuelle Steuerung</button>
+      </div>
+
+      <!-- VIEW 1: AUTOMATIC CLEANING -->
+      <div id="autoView" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="dock-row">
+          <button class="btn-primary" id="btnPrimary" onclick="primaryAction()">
+            <svg id="icoPrimary" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            <span id="lblPrimary">Saubermachen</span>
+          </button>
+          <button class="btn-dock" onclick="robotAction('map')" title="Wohnung komplett neu kartieren">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span>Kartieren</span>
+          </button>
+          <button class="btn-dock" onclick="robotAction('dock')" title="Zur Ladestation zurückkehren">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="13 11 10 15 14 15 11 19"/></svg>
+            <span class="hide-sm">Station</span>
+          </button>
+          <button class="btn-dock icon-only" onclick="locateRobot()" title="Roboter finden (Sprachansage)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button class="btn-dock danger" id="btnStop" onclick="robotAction('stop')" title="SLAM & Navigation komplett beenden" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+        </div>
+
+        <div class="seg-bar">
+          <span class="seg-label">Saugkraft</span>
+          <div class="segmented">
+            <button class="seg-btn" id="fan-quiet" onclick="setFanLevel('quiet')">Leise</button>
+            <button class="seg-btn active" id="fan-standard" onclick="setFanLevel('standard')">Standard</button>
+            <button class="seg-btn" id="fan-turbo" onclick="setFanLevel('turbo')">Turbo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: MANUAL RC CONTROL (with Live Map/Radar visible above) -->
+      <div id="manualView" style="display:none;">
+        <div class="rc-grid">
+          <div class="rc-pad">
+            <div></div>
+            <button class="rc-btn" onpointerdown="rcHold(1,0,this)" onpointerup="rcRelease(this)" onpointerleave="rcRelease(this)" onpointercancel="rcRelease(this)">▲</button>
+            <div></div>
+            <button class="rc-btn" onpointerdown="rcHold(0,1,this)" onpointerup="rcRelease(this)" onpointerleave="rcRelease(this)" onpointercancel="rcRelease(this)">◀</button>
+            <button class="rc-btn stop" onclick="rcEmergencyStop()" title="Alles stoppen">■</button>
+            <button class="rc-btn" onpointerdown="rcHold(0,-1,this)" onpointerup="rcRelease(this)" onpointerleave="rcRelease(this)" onpointercancel="rcRelease(this)">▶</button>
+            <div></div>
+            <button class="rc-btn" onpointerdown="rcHold(-1,0,this)" onpointerup="rcRelease(this)" onpointerleave="rcRelease(this)" onpointercancel="rcRelease(this)">▼</button>
+            <div></div>
+          </div>
+
+          <div class="rc-controls">
+            <div class="row" style="justify-content:space-between;font-size:0.76rem;color:var(--muted);">
+              <span>Geschwindigkeit</span>
+              <strong id="rcSpeedLbl" style="color:var(--text);">22 cm/s</strong>
+            </div>
+            <input type="range" id="rcSpeed" min="10" max="40" step="2" value="22" oninput="rcSpeedLbl.textContent=this.value+' cm/s'">
+
+            <div class="rc-toggles">
+              <button class="rc-tog" id="btnMainBrush" onclick="toggleBrush('main')">Hauptbürste</button>
+              <button class="rc-tog" id="btnSideBrush" onclick="toggleBrush('side')">Seitenbürste</button>
+            </div>
+            <div class="segmented" style="grid-template-columns:repeat(4,1fr);">
+              <button class="seg-btn active" id="rcfan-off" onclick="rcSetVac('off')">Aus</button>
+              <button class="seg-btn" id="rcfan-quiet" onclick="rcSetVac('quiet')">Leise</button>
+              <button class="seg-btn" id="rcfan-standard" onclick="rcSetVac('standard')">Mittel</button>
+              <button class="seg-btn" id="rcfan-turbo" onclick="rcSetVac('turbo')">Turbo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Diagnostics Slide-Over Drawer -->
+  <div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="drawer-head-left">
+        <button class="icon-btn" id="btnDrawerBack" style="width:34px;height:34px;box-shadow:none;display:none;" onclick="showSettingsMenu()" title="Zurück">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h2 id="drawerTitle">Einstellungen</h2>
+      </div>
+      <button class="icon-btn" style="width:34px;height:34px;box-shadow:none;" onclick="closeDrawer()" title="Schließen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- ROOT MENU: Vertical Settings List -->
+      <div id="dMenu" class="dpane active">
+        <div class="settings-list">
+          <button class="menu-item" onclick="openSubPage('dDesign', 'Design & Darstellung')">
+            <span class="menu-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.5" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1.5" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1.5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
+            </span>
+            <span class="menu-txt">
+              <span class="menu-title">Design &amp; Darstellung</span>
+              <span class="menu-sub" id="subTheme">Sand &amp; Weiß</span>
+            </span>
+            <svg class="menu-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <button class="menu-item" onclick="openSubPage('dWifi', 'WLAN & Netzwerk'); loadWifi();">
+            <span class="menu-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+            </span>
+            <span class="menu-txt">
+              <span class="menu-title">WLAN &amp; Netzwerk</span>
+              <span class="menu-sub" id="subWifi">Verbindung &amp; gespeicherte Netzwerke</span>
+            </span>
+            <svg class="menu-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <button class="menu-item" onclick="openSubPage('dAudio', 'Audio & LEDs')">
+            <span class="menu-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </span>
+            <span class="menu-txt">
+              <span class="menu-title">Audio &amp; LEDs</span>
+              <span class="menu-sub" id="subAudio">Sprachansagen, eigene MP3s, LEDs</span>
+            </span>
+            <svg class="menu-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <button class="menu-item" onclick="openSubPage('dSens', 'Sensoren & System')">
+            <span class="menu-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <span class="menu-txt">
+              <span class="menu-title">Sensoren &amp; System</span>
+              <span class="menu-sub" id="subSens">Akku, Stromspar-Modus, Bumper, Tasten</span>
+            </span>
+            <svg class="menu-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <button class="menu-item" onclick="openSubPage('dHA', 'Home Assistant')">
+            <span class="menu-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            <span class="menu-txt">
+              <span class="menu-title">Home Assistant (MQTT)</span>
+              <span class="menu-sub" id="subHA">Deaktiviert</span>
+            </span>
+            <svg class="menu-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <button class="menu-item" onclick="openSubPage('dDiag', 'Experten & Diagnose')">
+            <span class="menu-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </span>
+            <span class="menu-txt">
+              <span class="menu-title">Experten &amp; Diagnose</span>
+              <span class="menu-sub">LCM-Bus, manuelles Fahren, Rohdaten</span>
+            </span>
+            <svg class="menu-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUBPAGE: DESIGN & DARSTELLUNG -->
+      <div id="dDesign" class="dpane">
+        <div class="box">
+          <div class="box-title">Design-Look auswählen</div>
+          <div class="theme-grid">
+            <button class="theme-card" id="th-sand" onclick="applyTheme('sand', true)">
+              <span class="swatch" style="background:linear-gradient(135deg,#ffffff 50%,#e6dfd3 50%);"></span>
+              <span>Sand &amp; Weiß</span>
+            </button>
+            <button class="theme-card" id="th-pure" onclick="applyTheme('pure', true)">
+              <span class="swatch" style="background:linear-gradient(135deg,#ffffff 50%,#0ea5e9 50%);"></span>
+              <span>Pure Weiß</span>
+            </button>
+            <button class="theme-card" id="th-graphite" onclick="applyTheme('graphite', true)">
+              <span class="swatch" style="background:linear-gradient(135deg,#1c1a18 50%,#e08e45 50%);"></span>
+              <span>Graphit</span>
+            </button>
+            <button class="theme-card" id="th-midnight" onclick="applyTheme('midnight', true)">
+              <span class="swatch" style="background:linear-gradient(135deg,#0f172a 50%,#38bdf8 50%);"></span>
+              <span>Mitternacht</span>
+            </button>
+          </div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:10px;line-height:1.45;">
+            Dein gewählter Look wird automatisch in diesem Browser gespeichert und passt auch die Farben der 2D-Karte an.
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-title">Räume &amp; Sperrzonen auf der Karte</div>
+          <div id="roomListBox" style="display:grid;gap:6px;font-size:0.8rem;color:var(--muted);">Noch keine Räume oder Sperrzonen markiert.</div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn-sm" onclick="closeDrawer(); toggleDrawMode('room');">+ Raum beschriften</button>
+            <button class="btn-sm danger" onclick="clearZones()">Alle löschen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBPAGE: AUDIO & LED -->
+      <div id="dAudio" class="dpane">
+        <div class="box">
+          <div class="box-title">
+            <span>Automatische Sprachausgabe</span>
+            <span class="badge ok" id="voiceBadge">AN</span>
+          </div>
+          <div class="row" style="margin-bottom:10px;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.8rem;color:var(--muted);">Spricht bei Start, Pause, Dock, Saugstufe &amp; Ausschalten</span>
+            <button class="btn-sm pri" id="btnVoiceDrawer" onclick="toggleVoice()">🔊 Aktiviert</button>
+          </div>
+          <div class="row" style="font-size:0.8rem;color:var(--muted);">
+            <span>Lautstärke:</span>
+            <input type="range" id="volRange" min="5" max="100" step="5" value="70" style="flex:1;" oninput="volLbl.textContent=this.value+'%'" onchange="saveVoiceVol()">
+            <strong id="volLbl" style="color:var(--text);">70%</strong>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Eigene MP3-Dateien hochladen</div>
+          <div class="row" style="margin-bottom:8px;">
+            <input type="file" id="mp3UploadInput" accept=".mp3,audio/mpeg" style="flex:1;font-size:0.76rem;min-width:0;">
+            <button class="btn-sm pri" id="btnMp3Upload" onclick="uploadMp3()">⬆ Hochladen</button>
+          </div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-bottom:8px;">Max. 3 MB pro MP3 · Gespeichert in <code>/userdata/custom_mp3</code></div>
+          <div id="customMp3List" style="display:grid;gap:6px;font-size:0.8rem;color:var(--muted);">Noch keine eigenen MP3s hochgeladen.</div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Stock-Sprachansagen (/userdata/mp3)</div>
+          <div class="row">
+            <select id="mp3Sel" style="flex:1;min-width:140px;"></select>
+            <button class="btn-sm good" onclick="playMp3()">▶ Abspielen</button>
+            <button class="btn-sm" onclick="stopMp3()">■</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Status-LEDs (MCU 0x46)</div>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn-sm" onclick="sendLed(1,0,3)">Aus</button>
+            <button class="btn-sm pri" onclick="sendLed(1,1,1)">Solid</button>
+            <button class="btn-sm" onclick="sendLed(1,1,2)">Pink</button>
+            <button class="btn-sm" onclick="sendLed(1,3,3)">Puls</button>
+            <button class="btn-sm" onclick="sendLed(1,4,3)">Mode 4</button>
+          </div>
+          <div class="row">
+            <select id="ledT"><option value="0">T=0</option><option value="1" selected>T=1</option><option value="2">T=2</option></select>
+            <select id="ledB1"><option value="0">B1=0</option><option value="1" selected>B1=1</option><option value="2">B1=2</option><option value="3">B1=3</option><option value="4">B1=4</option></select>
+            <select id="ledB2"><option value="0">B2=0</option><option value="1" selected>B2=1</option><option value="2">B2=2</option><option value="3">B2=3</option><option value="4">B2=4</option></select>
+            <button class="btn-sm" onclick="sendLed(ledT.value, ledB1.value, ledB2.value)">Senden</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">360° Lidar Direkt-Test (nur im Direkt-Modus)</div>
+          <div class="row">
+            <button class="btn-sm good" id="btnLive" onclick="toggleLidar()">▶ Live-Scan</button>
+            <button class="btn-sm" id="btnSingle" onclick="singleScan()">Einzel-Scan</button>
+            <select id="zoomSel" onchange="renderFrame()">
+              <option value="2500">2,5 m</option>
+              <option value="4500" selected>4,5 m</option>
+              <option value="7000">7,0 m</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: WLAN -->
+      <div id="dWifi" class="dpane">
+        <div class="box">
+          <div class="box-title">
+            <span>Aktuelle WLAN-Verbindung</span>
+            <span class="badge ok" id="wifiCurBadge">--</span>
+          </div>
+          <div style="font-size:0.82rem;line-height:1.5;">
+            <div><strong>Netzwerk:</strong> <span id="wifiCurSsid">--</span></div>
+            <div><strong>IP-Adresse:</strong> <span id="wifiCurIp">--</span></div>
+            <div style="font-size:0.73rem;color:var(--muted);margin-top:4px;">Fallback-AP (nach 20 s ohne WLAN): <code>Qihoo-360-S7</code> · Passwort <code>360s7local</code> · <code>http://192.168.78.1</code></div>
+            <button class="btn-sm pri" id="btnExitAP" onclick="exitAP()" style="display:none;margin-top:8px;">AP beenden &amp; Heim-WLAN verbinden</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">
+            <span>WLAN hinzufügen / wechseln</span>
+            <button class="btn-sm" id="btnWifiScan" onclick="scanWifi()">🔍 Suchen</button>
+          </div>
+          <div id="wifiScanList" style="display:grid;gap:5px;margin-bottom:10px;"></div>
+          <div style="display:grid;gap:8px;">
+            <input type="text" id="wifiSsid" placeholder="WLAN-Name (SSID)">
+            <input type="password" id="wifiPass" placeholder="Passwort (leer für offenes WLAN)">
+            <label style="font-size:0.78rem;display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="wifiConnNow" checked>
+              <span>Sofort mit diesem WLAN verbinden</span>
+            </label>
+            <div class="row">
+              <button class="btn-sm good" onclick="saveWifi()">Speichern</button>
+              <span id="wifiMsg" style="font-size:0.76rem;color:var(--muted);"></span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--muted);line-height:1.4;">
+              Hinweis: Bestehende WLANs bleiben als Fallback erhalten. Bei falschem Passwort fällt der Roboter auf ein bekanntes WLAN zurück.
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Gespeicherte Netzwerke</div>
+          <div id="wifiSavedList" style="display:grid;gap:6px;font-size:0.8rem;color:var(--muted);">Lade…</div>
+        </div>
+      </div>
+
+      <!-- TAB: SENSORS & SYSTEM -->
+      <div id="dSens" class="dpane">
+        <div class="box">
+          <div class="box-title">
+            <span>System &amp; Akku</span>
+            <span class="badge" id="pwrBadge">--</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="k">Spannung</div><div class="v" id="kVolt">-- V</div></div>
+            <div class="kpi"><div class="k">RAM frei</div><div class="v" id="kRam">-- MB</div></div>
+            <div class="kpi"><div class="k">WLAN</div><div class="v" id="kWifi">-- dBm</div></div>
+            <div class="kpi"><div class="k">Laufzeit</div><div class="v" id="kUp">--</div></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Bumper &amp; Schalter</div>
+          <div class="row" id="flagBadges"></div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Gehäuse-Tasten (Live)</div>
+          <div class="row" id="btnBadges" style="margin-bottom:6px;">
+            <span class="badge ok">Power: Bereit</span>
+            <span class="badge ok">Home: Bereit</span>
+          </div>
+          <div id="lastBtnTxt" style="font-size:0.76rem;color:var(--muted);">Noch kein Tastendruck erkannt.</div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">
+            <span>4× Absturzsensoren (Cliff)</span>
+            <span>Wand: <strong id="wallVal" style="color:var(--text);">0</strong></span>
+          </div>
+          <div class="cliff-bars" id="cliffBars"></div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Antrieb &amp; IMU</div>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="k">Räder (mm/s)</div><div class="v" id="kWheels">0 / 0</div></div>
+            <div class="kpi"><div class="k">Ströme (WL/WR/SB/MB)</div><div class="v" id="kCurr">0/0/0/0</div></div>
+            <div class="kpi"><div class="k">IMU Accel</div><div class="v" id="kAcc">-</div></div>
+            <div class="kpi"><div class="k">IMU Gyro</div><div class="v" id="kGyro">-</div></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">
+            <span>MCU Info (0x40 / 0x47)</span>
+            <button class="btn-sm" onclick="queryMcuInfo()">Abfragen</button>
+          </div>
+          <div id="mcuInfoBox" style="font-family:ui-monospace,monospace;font-size:0.74rem;color:var(--muted);word-break:break-all;white-space:pre-wrap;">–</div>
+        </div>
+      </div>
+
+      <!-- TAB: HOME ASSISTANT / MQTT -->
+      <div id="dHA" class="dpane">
+        <div class="box">
+          <div class="box-title">
+            <span>MQTT Auto-Discovery</span>
+            <span class="badge" id="mqttBadge">Deaktiviert</span>
+          </div>
+          <div style="display:grid;gap:8px;">
+            <label style="font-size:0.82rem;display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="mqttEn">
+              <span>MQTT / Home Assistant aktivieren</span>
+            </label>
+            <input type="text" id="mqttBroker" placeholder="Broker Host:Port (z. B. 192.168.178.10:1883)">
+            <div class="row">
+              <input type="text" id="mqttUser" placeholder="Benutzername" style="flex:1;min-width:110px;">
+              <input type="password" id="mqttPass" placeholder="Passwort" style="flex:1;min-width:110px;">
+            </div>
+            <input type="text" id="mqttPrefix" placeholder="Topic-Prefix (qihoo360s7)">
+            <div class="row">
+              <button class="btn-sm good" onclick="saveMqtt()">Speichern &amp; Verbinden</button>
+              <span id="mqttMsg" style="font-size:0.76rem;color:var(--muted);"></span>
+            </div>
+          </div>
+        </div>
+        <div class="box" style="font-size:0.78rem;color:var(--muted);line-height:1.5;">
+          <div class="box-title">Automatisch erstellte Entitäten</div>
+          • <strong>Vacuum:</strong> Start, Pause, Stop, Dock, Finden, Saugkraft<br>
+          • <strong>Sensoren:</strong> Spannung, WLAN, Lidar RPM, Uptime<br>
+          • <strong>Binärsensoren:</strong> Bumper L/R, Lidar-Schalter<br>
+          • <strong>Buttons:</strong> Lidar Scan, Finden, Not-Aus
+        </div>
+      </div>
+
+      <!-- TAB: DIAGNOSTICS / LCM / MOTORS / RAW -->
+      <div id="dDiag" class="dpane">
+        <div class="box">
+          <div class="box-title">
+            <span>Lokaler LCM-Bus</span>
+            <span class="badge" id="lcmBadge">Bereit</span>
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <button class="btn-sm good" onclick="startSlam()">▶ SLAM-Stack</button>
+            <button class="btn-sm danger" onclick="stopSlam()">■ Stop (Direkt)</button>
+          </div>
+          <div class="row" style="margin-bottom:10px;">
+            <input type="text" id="lcmCh" value="clean_mode" style="flex:1;min-width:100px;">
+            <input type="text" id="lcmVal" value="11" style="width:62px;">
+            <button class="btn-sm" onclick="pubLcmInt8()">Int8</button>
+          </div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px;">
+            Live Kanäle (<span id="lcmTotal">0</span> Pakete):
+          </div>
+          <div class="lcm-list" id="lcmChans">Noch keine LCM-Pakete.</div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">
+            <span>Manuelles Fahren (Direkt-Modus)</span>
+            <button class="btn-sm danger" onclick="emergencyStop()">NOT-AUS</button>
+          </div>
+          <label style="font-size:0.78rem;display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px;">
+            <input type="checkbox" id="chkMotUnlock" onchange="toggleMotorLock()">
+            <span>Manuelle Motor-Steuerung freigeben</span>
+          </label>
+          <div class="dpad">
+            <div></div><button class="btn-sm mot-btn" disabled onclick="drive(15,15)">▲</button><div></div>
+            <button class="btn-sm mot-btn" disabled onclick="drive(-12,12)">◀</button>
+            <button class="btn-sm danger mot-btn" disabled onclick="drive(0,0)">■</button>
+            <button class="btn-sm mot-btn" disabled onclick="drive(12,-12)">▶</button>
+            <div></div><button class="btn-sm mot-btn" disabled onclick="drive(-15,-15)">▼</button><div></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">MCU 0x41 Rohdaten (38 Bytes)</div>
+          <div class="bytes" id="rawBytes"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+// --- App State ---
+let prevBytes = [];
+let lastState = null;
+let lastLidar = { running: false, rpm: 0, count: 0, points: [] };
+let lastMap = null;
+let mapImageCanvas = null;
+let mapBounds = null;
+let mapDataStamp = 0;
+
+let canvasMode = 'map'; // default to 2D SLAM map!
+let showTrail = true;
+let lastMapFetch = 0;
+let toastTimer = null;
+let lastButtonSeq = null;
+
+// Interactive Zone Drawing
+let drawMode = null; // null | 'clean' | 'nogo'
+let savedZones = [];
+let pendingCleanZone = null;
+let drawDraft = null;
+let lastMapTransform = null; // { ox, oy, pxPerCell, minX, maxY, originX, originY, res }
+
+// Interactive Camera (pan & zoom)
+const cam = { x: 0, y: 0, scale: 1 };
+let isDragging = false;
+let dragStart = { x: 0, y: 0 };
+let pointers = new Map();
+let pinchStartDist = 0;
+let pinchStartScale = 1;
+
+// --- Themes (4 curated modern looks, Sand & Weiß default) ---
+const THEMES = {
+  sand: {
+    name: 'Sand & Weiß', meta: '#f5f2ec',
+    mapBg: '#efeae1', dot: 'rgba(68, 60, 50, 0.14)',
+    floor: [255, 255, 255], wall: [41, 37, 36],
+    trail: 'rgba(184, 107, 53, 0.72)', dock: '#2d8a61',
+    robotRing: '#1c1917', robotHalo: 'rgba(184, 107, 53, 0.22)',
+    emptyRing: 'rgba(120, 113, 108, 0.22)', emptyCenter: '#1c1917',
+    textPri: '#1c1917', textMut: '#78716c', radarPt: '45, 138, 97'
+  },
+  pure: {
+    name: 'Pure Weiß', meta: '#f6f8fb',
+    mapBg: '#edf1f7', dot: 'rgba(15, 23, 42, 0.11)',
+    floor: [255, 255, 255], wall: [15, 23, 42],
+    trail: 'rgba(2, 132, 199, 0.65)', dock: '#059669',
+    robotRing: '#0284c7', robotHalo: 'rgba(14, 165, 233, 0.24)',
+    emptyRing: 'rgba(2, 132, 199, 0.18)', emptyCenter: '#0284c7',
+    textPri: '#0f172a', textMut: '#64748b', radarPt: '5, 150, 105'
+  },
+  graphite: {
+    name: 'Graphit', meta: '#141312',
+    mapBg: '#100f0e', dot: 'rgba(245, 242, 236, 0.08)',
+    floor: [36, 33, 30], wall: [224, 142, 69],
+    trail: 'rgba(224, 142, 69, 0.72)', dock: '#34d399',
+    robotRing: '#e08e45', robotHalo: 'rgba(224, 142, 69, 0.30)',
+    emptyRing: 'rgba(224, 142, 69, 0.20)', emptyCenter: '#e08e45',
+    textPri: '#f5f2ec', textMut: '#a8a29e', radarPt: '224, 142, 69'
+  },
+  midnight: {
+    name: 'Mitternacht', meta: '#090e1a',
+    mapBg: '#070b14', dot: 'rgba(148, 163, 184, 0.09)',
+    floor: [26, 46, 78], wall: [56, 189, 248],
+    trail: 'rgba(56, 189, 248, 0.68)', dock: '#10b981',
+    robotRing: '#0ea5e9', robotHalo: 'rgba(56, 189, 248, 0.35)',
+    emptyRing: 'rgba(56, 189, 248, 0.18)', emptyCenter: '#38bdf8',
+    textPri: '#f1f5f9', textMut: '#94a3b8', radarPt: '16, 185, 129'
+  }
+};
+const THEME_ORDER = ['sand', 'pure', 'graphite', 'midnight'];
+
+function curThemeObj() {
+  const k = document.documentElement.getAttribute('data-theme') || 'sand';
+  return THEMES[k] || THEMES.sand;
+}
+function initTheme() {
+  let saved = localStorage.getItem('s7_theme_v2');
+  if (!THEMES[saved]) saved = 'sand';
+  applyTheme(saved, false);
+}
+function applyTheme(t, showToast) {
+  if (!THEMES[t]) t = 'sand';
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('s7_theme_v2', t);
+  document.querySelector('meta[name="theme-color"]').content = THEMES[t].meta;
+  THEME_ORDER.forEach(k => {
+    document.getElementById('th-' + k)?.classList.toggle('active', k === t);
+  });
+  const st = document.getElementById('subTheme');
+  if (st) st.textContent = THEMES[t].name;
+  if (lastMap) rebuildMapTexture(lastMap);
+  renderFrame();
+  if (showToast) toast('Design: ' + THEMES[t].name);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'sand';
+  const next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
+  applyTheme(next, true);
+}
+
+// --- Toast ---
+function toast(msg) {
+  const el = document.getElementById('toastBanner');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// --- Drawer & Hierarchical Settings Navigation ---
+function openDrawer() {
+  showSettingsMenu();
+  loadWifi();
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+}
+function showSettingsMenu() {
+  document.querySelectorAll('.dpane').forEach(p => p.classList.remove('active'));
+  document.getElementById('dMenu').classList.add('active');
+  document.getElementById('drawerTitle').textContent = 'Einstellungen';
+  document.getElementById('btnDrawerBack').style.display = 'none';
+}
+function openSubPage(id, title) {
+  document.querySelectorAll('.dpane').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('drawerTitle').textContent = title;
+  document.getElementById('btnDrawerBack').style.display = 'grid';
+}
+
+// --- Battery Percentage (4S Li-Ion 14.4V nominal) ---
+function voltageToPct(v) {
+  if (!v || v < 8.0) return null; // 5V USB only
+  const pts = [
+    [13.0, 0], [13.8, 15], [14.4, 35], [14.8, 50],
+    [15.2, 65], [15.8, 82], [16.3, 95], [16.6, 100]
+  ];
+  if (v <= pts[0][0]) return 0;
+  if (v >= pts[pts.length - 1][0]) return 100;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [v0, p0] = pts[i], [v1, p1] = pts[i + 1];
+    if (v >= v0 && v <= v1) {
+      return Math.round(p0 + ((v - v0) / (v1 - v0)) * (p1 - p0));
+    }
+  }
+  return 50;
+}
+
+function fmtUptime(sec) {
+  sec = Math.floor(sec || 0);
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  if (h > 0) return `${h}h ${m}m`;
+  if (m > 0) return `${m}m ${s}s`;
+  return `${s}s`;
+}
+
+// --- Manual RC Control Cockpit ---
+let controlView = 'auto';
+let rcTimer = null;
+let rcMainBrush = false;
+let rcSideBrush = false;
+let rcKeyDown = null;
+
+function setControlView(v) {
+  controlView = v;
+  document.getElementById('autoView').style.display = v === 'auto' ? 'flex' : 'none';
+  document.getElementById('manualView').style.display = v === 'manual' ? 'block' : 'none';
+  document.getElementById('viewAutoBtn').classList.toggle('active', v === 'auto');
+  document.getElementById('viewManualBtn').classList.toggle('active', v === 'manual');
+  if (v === 'manual') {
+    setCanvasMode('map');
+    toast('Manuelle Steuerung + Live-Karte wird aktiviert…');
+    fetch('/api/manual/start').then(r => r.json()).then(d => {
+      if (d.ok) toast('Live-Position auf 2D-Karte aktiv (D-Pad / WASD)');
+    }).catch(() => {});
+  } else {
+    rcStopDrive();
+    if (lastState?.lcm?.mode === 'manual') {
+      fetch('/api/robot/stop');
+      toast('Manueller Modus beendet – Lidar aus');
+    }
+  }
+}
+
+function sendManualDrive(lin, ang) {
+  fetch(`/api/manual/drive?lin=${lin.toFixed(3)}&ang=${ang.toFixed(3)}`);
+}
+
+function rcHold(linDir, angDir, btn) {
+  if (btn) btn.classList.add('pressed');
+  const spdMps = (parseInt(document.getElementById('rcSpeed').value, 10) || 22) / 100.0;
+  const angRad = angDir * Math.min(1.4, spdMps * 4.5);
+  const lin = linDir * spdMps;
+  clearInterval(rcTimer);
+  sendManualDrive(lin, angRad);
+  rcTimer = setInterval(() => sendManualDrive(lin, angRad), 100);
+}
+
+function rcRelease(btn) {
+  if (btn) btn.classList.remove('pressed');
+  rcStopDrive();
+}
+
+function rcStopDrive() {
+  if (rcTimer) {
+    clearInterval(rcTimer);
+    rcTimer = null;
+    sendManualDrive(0, 0);
+  }
+}
+
+async function toggleBrush(which) {
+  if (which === 'main') rcMainBrush = !rcMainBrush;
+  if (which === 'side') rcSideBrush = !rcSideBrush;
+  document.getElementById('btnMainBrush').classList.toggle('on', rcMainBrush);
+  document.getElementById('btnSideBrush').classList.toggle('on', rcSideBrush);
+  await fetch(`/api/manual/brushes?main=${rcMainBrush ? 1 : 0}&side=${rcSideBrush ? 1 : 0}`);
+  toast(`Bürsten: Haupt ${rcMainBrush ? 'AN' : 'AUS'} · Seite ${rcSideBrush ? 'AN' : 'AUS'}`);
+}
+
+async function rcSetVac(lvl) {
+  ['off', 'quiet', 'standard', 'turbo'].forEach(k => {
+    document.getElementById('rcfan-' + k)?.classList.toggle('active', k === lvl);
+  });
+  await fetch(`/api/robot/fan?level=${encodeURIComponent(lvl)}`);
+  const names = { off: 'Aus', quiet: 'Leise', standard: 'Mittel', turbo: 'Turbo' };
+  toast(`Sauglüfter: ${names[lvl] || lvl}`);
+}
+
+async function rcEmergencyStop() {
+  rcStopDrive();
+  rcMainBrush = false;
+  rcSideBrush = false;
+  document.getElementById('btnMainBrush').classList.remove('on');
+  document.getElementById('btnSideBrush').classList.remove('on');
+  ['off', 'quiet', 'standard', 'turbo'].forEach(k => {
+    document.getElementById('rcfan-' + k)?.classList.toggle('active', k === 'off');
+  });
+  await fetch('/api/manual/drive?lin=0&ang=0');
+  await fetch('/api/manual/brushes?main=0&side=0');
+  await fetch('/api/robot/fan?level=off');
+  toast('Alle Motoren & Bürsten gestoppt');
+}
+
+// Keyboard WASD / Arrow driving when in Manual View
+window.addEventListener('keydown', (e) => {
+  if (controlView !== 'manual' || e.repeat || ['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'w' || k === 'arrowup') { e.preventDefault(); rcKeyDown = k; rcHold(1, 0); }
+  else if (k === 's' || k === 'arrowdown') { e.preventDefault(); rcKeyDown = k; rcHold(-1, 0); }
+  else if (k === 'a' || k === 'arrowleft') { e.preventDefault(); rcKeyDown = k; rcHold(0, 1); }
+  else if (k === 'd' || k === 'arrowright') { e.preventDefault(); rcKeyDown = k; rcHold(0, -1); }
+  else if (k === ' ') { e.preventDefault(); rcEmergencyStop(); }
+});
+window.addEventListener('keyup', (e) => {
+  if (rcKeyDown && e.key.toLowerCase() === rcKeyDown) {
+    rcKeyDown = null;
+    rcStopDrive();
+  }
+});
+
+// --- Robot Actions ---
+function primaryAction() {
+  const mode = lastState?.lcm?.mode || 'idle';
+  if (mode === 'cleaning' || mode === 'mapping' || mode === 'docking') {
+    robotAction('pause');
+  } else if (mode === 'paused') {
+    robotAction('resume');
+  } else {
+    robotAction('clean');
+  }
+}
+
+async function robotAction(act) {
+  const labels = {
+    map: 'Starte Wohnungs-Kartierung…',
+    clean: 'Starte Reinigung…',
+    pause: 'Pausiert',
+    resume: 'Reinigung wird fortgesetzt…',
+    dock: 'Kehre zur Ladestation zurück…',
+    stop: 'Gestoppt (Direkt-Modus)'
+  };
+  toast(labels[act] || act);
+  if (act === 'map' || act === 'clean' || act === 'dock' || act === 'resume') {
+    setCanvasMode('map');
+  }
+  try {
+    const r = await fetch(`/api/robot/${act}`);
+    const d = await r.json();
+    if (!d.ok) toast('Fehler: ' + (d.error || 'unbekannt'));
+  } catch (e) {
+    toast('Verbindungsfehler');
+  }
+}
+
+async function setFanLevel(lvl) {
+  ['quiet', 'standard', 'turbo'].forEach(k => {
+    document.getElementById('fan-' + k)?.classList.toggle('active', k === lvl);
+  });
+  const names = { quiet: 'Leise', standard: 'Standard', turbo: 'Turbo' };
+  const r = await fetch(`/api/robot/fan?level=${encodeURIComponent(lvl)}`);
+  const d = await r.json();
+  toast(d.ok ? `Saugkraft: ${names[lvl] || lvl}` : 'Fehler beim Umstellen');
+}
+
+async function locateRobot() {
+  const v = document.getElementById('volRange').value || 70;
+  await fetch(`/api/audio/play?file=Q045.mp3&vol=${v}`);
+  toast('„Hier bin ich.“ (Q045.mp3)');
+}
+
+// --- Map / Radar Canvas Setup ---
+const canvas = document.getElementById('mapCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  renderFrame();
+}
+window.addEventListener('resize', resizeCanvas);
+
+function zoomBy(factor) {
+  cam.scale = Math.max(0.4, Math.min(8, cam.scale * factor));
+  renderFrame();
+}
+function resetCamera() {
+  cam.x = 0; cam.y = 0; cam.scale = 1;
+  renderFrame();
+}
+async function saveMapNow() {
+  const r = await fetch('/api/lcm/map/save');
+  const d = await r.json();
+  toast(d.ok ? 'Karte gespeichert (/userdata/slam + Webapp)' : ('Fehler: ' + (d.error || 'keine Karte')));
+}
+
+function toggleTrail() {
+  showTrail = !showTrail;
+  document.getElementById('btnTrail').classList.toggle('active', showTrail);
+  renderFrame();
+}
+
+const ROOM_COLORS = ['#2d8a61', '#b86b35', '#3b82f6', '#8b5cf6', '#d97706', '#0d9488'];
+
+function toggleDrawMode(mode) {
+  if (!lastMap || !lastMap.valid) {
+    toast('Zuerst Karte laden oder Kartierung starten');
+    return;
+  }
+  setCanvasMode('map');
+  drawMode = (drawMode === mode) ? null : mode;
+  document.getElementById('btnZoneRoom').classList.toggle('active', drawMode === 'room');
+  document.getElementById('btnZoneClean').classList.toggle('active', drawMode === 'clean');
+  document.getElementById('btnZoneNoGo').classList.toggle('active', drawMode === 'nogo');
+  canvas.style.cursor = drawMode ? 'crosshair' : 'grab';
+  if (drawMode === 'room') toast('Bereich auf der Karte aufziehen, um ihn zu beschriften');
+  else if (drawMode === 'clean') toast('Rechteck für Zonen-Reinigung auf der Karte aufziehen');
+  else if (drawMode === 'nogo') toast('Rechteck für Sperrzone auf der Karte aufziehen');
+  updateZoneBar();
+}
+
+function cancelDrawMode() {
+  drawMode = null;
+  drawDraft = null;
+  pendingCleanZone = null;
+  document.getElementById('btnZoneRoom').classList.remove('active');
+  document.getElementById('btnZoneClean').classList.remove('active');
+  document.getElementById('btnZoneNoGo').classList.remove('active');
+  canvas.style.cursor = 'grab';
+  updateZoneBar();
+  renderFrame();
+}
+
+function openRoomManager() {
+  cancelDrawMode();
+  openDrawer();
+  openSubPage('dDesign', 'Design & Räume');
+  renderRoomList();
+}
+
+function escHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderRoomList() {
+  const box = document.getElementById('roomListBox');
+  if (!box) return;
+  if (!savedZones.length) {
+    box.textContent = 'Noch keine Räume oder Sperrzonen markiert.';
+    return;
+  }
+  let nogoNum = 0;
+  box.innerHTML = savedZones.map((z, idx) => {
+    let lbl;
+    if (z.type === 'room') {
+      lbl = escHtml(z.name || 'Raum');
+    } else {
+      nogoNum++;
+      lbl = `🚫 Sperrzone #${nogoNum}`;
+    }
+    const rawCol = z.type === 'room' ? String(z.color || '#2d8a61') : '#c94a4a';
+    const dot = /^#[0-9a-fA-F]{3,8}$/.test(rawCol) ? rawCol : '#2d8a61';
+    return `<div class="lcm-item" style="font-family:inherit;">
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span style="width:11px;height:11px;border-radius:50%;background:${dot};display:inline-block;"></span>
+        <strong>${lbl}</strong>
+      </span>
+      <button class="btn-sm danger" onclick="deleteZoneIdx(${idx})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+async function deleteZoneIdx(idx) {
+  savedZones.splice(idx, 1);
+  await saveZonesToRobot();
+  renderRoomList();
+  updateZoneBar();
+  renderFrame();
+  toast('Markierung gelöscht');
+}
+
+function updateZoneBar() {
+  const bar = document.getElementById('zoneBar');
+  const hasSaved = savedZones.length > 0;
+  const show = !!drawMode || !!pendingCleanZone;
+  bar.style.display = show ? 'flex' : 'none';
+  document.getElementById('btnRunZone').style.display = pendingCleanZone ? 'inline-block' : 'none';
+  document.getElementById('btnManageLabels').style.display = hasSaved ? 'inline-block' : 'none';
+  renderRoomList();
+}
+
+function screenToWorld(sx, sy) {
+  const t = lastMapTransform;
+  if (!t) return null;
+  const gx = (sx - t.ox) / t.pxPerCell + t.minX;
+  const gy = t.maxY - (sy - t.oy) / t.pxPerCell;
+  return [gx * t.res + t.originX, gy * t.res + t.originY];
+}
+
+async function loadZones() {
+  try {
+    const r = await fetch('/api/zones');
+    const d = await r.json();
+    savedZones = d.zones || [];
+    updateZoneBar();
+    renderFrame();
+  } catch (e) {}
+}
+
+async function saveZonesToRobot() {
+  await fetch('/api/zones', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(savedZones)
+  });
+}
+
+async function clearZones() {
+  savedZones = [];
+  await saveZonesToRobot();
+  toast('Alle Sperrzonen gelöscht');
+  updateZoneBar();
+  renderFrame();
+}
+
+async function runSelectedZone() {
+  if (!pendingCleanZone) return;
+  const z = pendingCleanZone;
+  toast('Starte Zonen-Reinigung…');
+  const r = await fetch('/api/robot/zone_clean', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2 })
+  });
+  const d = await r.json();
+  if (!d.ok) toast('Fehler: ' + (d.error || 'unbekannt'));
+  else {
+    pendingCleanZone = null;
+    drawMode = null;
+    document.getElementById('btnZoneClean').classList.remove('active');
+    canvas.style.cursor = 'grab';
+    updateZoneBar();
+    renderFrame();
+  }
+}
+function setCanvasMode(m) {
+  canvasMode = m;
+  document.getElementById('btnModeSwitch').classList.toggle('active', m === 'radar');
+  document.getElementById('chipTitle').textContent = m === 'map' ? '2D SLAM-Karte' : '360° Lidar-Radar';
+  renderFrame();
+}
+function toggleCanvasView() {
+  setCanvasMode(canvasMode === 'map' ? 'radar' : 'map');
+}
+
+// Pointer Pan, Pinch-Zoom & Zone Drawing
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  if (drawMode && pointers.size === 0 && lastMapTransform) {
+    const wp = screenToWorld(e.clientX, e.clientY);
+    if (wp) {
+      drawDraft = { type: drawMode, x1: wp[0], y1: wp[1], x2: wp[0], y2: wp[1] };
+      renderFrame();
+      return;
+    }
+  }
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) {
+    isDragging = true;
+    dragStart = { x: e.clientX - cam.x, y: e.clientY - cam.y };
+  } else if (pointers.size === 2) {
+    isDragging = false;
+    const pts = [...pointers.values()];
+    pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    pinchStartScale = cam.scale;
+  }
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (drawDraft) {
+    const wp = screenToWorld(e.clientX, e.clientY);
+    if (wp) {
+      drawDraft.x2 = wp[0];
+      drawDraft.y2 = wp[1];
+      renderFrame();
+    }
+    return;
+  }
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1 && isDragging) {
+    cam.x = e.clientX - dragStart.x;
+    cam.y = e.clientY - dragStart.y;
+    renderFrame();
+  } else if (pointers.size === 2 && pinchStartDist > 10) {
+    const pts = [...pointers.values()];
+    const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    cam.scale = Math.max(0.4, Math.min(8, pinchStartScale * (dist / pinchStartDist)));
+    renderFrame();
+  }
+});
+function endPointer(e) {
+  if (drawDraft) {
+    const z = drawDraft;
+    drawDraft = null;
+    if (Math.abs(z.x2 - z.x1) > 0.15 && Math.abs(z.y2 - z.y1) > 0.15) {
+      if (z.type === 'clean') {
+        pendingCleanZone = z;
+        toast('Zone markiert – tippe „▶ Zone reinigen“');
+      } else if (z.type === 'room') {
+        const name = (window.prompt('Name für diesen Bereich (z. B. Küche, Wohnzimmer, Esszimmer):') || '').trim();
+        if (name) {
+          const roomCount = savedZones.filter(item => item.type === 'room').length;
+          const color = ROOM_COLORS[roomCount % ROOM_COLORS.length];
+          savedZones.push({ id: String(Date.now()), type: 'room', name, color, x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2 });
+          saveZonesToRobot();
+          toast(`Bereich „${name}“ gespeichert`);
+        }
+      } else {
+        savedZones.push({ id: String(Date.now()), type: 'nogo', x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2 });
+        saveZonesToRobot();
+        toast('Sperrzone gespeichert');
+      }
+      updateZoneBar();
+    }
+    renderFrame();
+    return;
+  }
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinchStartDist = 0;
+  if (pointers.size === 0) isDragging = false;
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  zoomBy(e.deltaY < 0 ? 1.12 : 0.89);
+}, { passive: false });
+canvas.addEventListener('dblclick', resetCamera);
+
+// --- SLAM Map Texture Builder ---
+function rebuildMapTexture(m) {
+  if (!m || !m.valid || !m.data_b64) return;
+  const binStr = atob(m.data_b64);
+  const w = m.width, h = m.height;
+  let minX = w, minY = h, maxX = 0, maxY = 0;
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      if (binStr.charCodeAt(row + x) !== 255) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (minX > maxX) { minX = 0; maxX = w - 1; minY = 0; maxY = h - 1; }
+  const pad = 6;
+  minX = Math.max(0, minX - pad);
+  minY = Math.max(0, minY - pad);
+  maxX = Math.min(w - 1, maxX + pad);
+  maxY = Math.min(h - 1, maxY + pad);
+
+  const bw = maxX - minX + 1;
+  const bh = maxY - minY + 1;
+  const off = document.createElement('canvas');
+  off.width = bw;
+  off.height = bh;
+  const octx = off.getContext('2d');
+  const img = octx.createImageData(bw, bh);
+  const px = img.data;
+
+  const th = curThemeObj();
+  const floorRGB = th.floor;
+  const wallRGB  = th.wall;
+
+  for (let y = 0; y < bh; y++) {
+    const sy = maxY - y;
+    const row = sy * w;
+    for (let x = 0; x < bw; x++) {
+      const sx = minX + x;
+      const raw = binStr.charCodeAt(row + sx);
+      const val = raw > 127 ? raw - 256 : raw;
+      const i = (y * bw + x) * 4;
+      if (val < 0) {
+        px[i+3] = 0; // transparent unknown
+      } else if (val >= 50) {
+        px[i] = wallRGB[0]; px[i+1] = wallRGB[1]; px[i+2] = wallRGB[2]; px[i+3] = 255;
+      } else {
+        px[i] = floorRGB[0]; px[i+1] = floorRGB[1]; px[i+2] = floorRGB[2]; px[i+3] = 235;
+      }
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  mapImageCanvas = off;
+  mapBounds = { minX, minY, maxX, maxY, bw, bh };
+}
+
+async function fetchSlamMap() {
+  try {
+    const r = await fetch('/api/lcm/map');
+    const d = await r.json();
+    if (d && d.valid) {
+      lastMap = d;
+      if (d.updated_ms !== mapDataStamp || !mapImageCanvas) {
+        mapDataStamp = d.updated_ms;
+        rebuildMapTexture(d);
+      }
+      renderFrame();
+    }
+  } catch (e) {}
+}
+
+// --- Background Architectural Dot Grid ---
+function drawBackgroundGrid(vw, vh) {
+  const th = curThemeObj();
+  ctx.fillStyle = th.mapBg;
+  ctx.fillRect(0, 0, vw, vh);
+
+  const step = 32 * cam.scale;
+  if (step < 14) return;
+  ctx.fillStyle = th.dot;
+  const ox = ((vw / 2 + cam.x) % step + step) % step;
+  const oy = ((vh / 2 + cam.y) % step + step) % step;
+  for (let x = ox; x < vw; x += step) {
+    for (let y = oy; y < vh; y += step) {
+      ctx.fillRect(x - 0.9, y - 0.9, 1.8, 1.8);
+    }
+  }
+}
+
+// --- Main Render Frame ---
+function renderFrame() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  drawBackgroundGrid(vw, vh);
+
+  if (canvasMode === 'radar') {
+    drawRadarView(vw, vh);
+  } else {
+    drawSlamView(vw, vh);
+  }
+}
+
+function drawSlamView(vw, vh) {
+  const th = curThemeObj();
+  const m = lastMap;
+  if (!m || !m.valid || !mapImageCanvas || !mapBounds) {
+    const cx = vw / 2, cy = vh / 2 - 25;
+    ctx.strokeStyle = th.emptyRing;
+    ctx.lineWidth = 1.5;
+    for (let r = 46; r <= 120; r += 36) {
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.fillStyle = th.emptyCenter;
+    ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = th.textPri;
+    ctx.font = '600 15px -apple-system, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Bereit für die 2D-Wohnungskarte', cx, cy + 152);
+    ctx.fillStyle = th.textMut;
+    ctx.font = '13px -apple-system, system-ui, sans-serif';
+    ctx.fillText('Tippe unten auf „Kartieren“ oder „Saubermachen“.', cx, cy + 174);
+    ctx.textAlign = 'left';
+    return;
+  }
+
+  const { minX, maxY, bw, bh } = mapBounds;
+  const availW = vw - 80;
+  const availH = vh - 260;
+  const baseScale = Math.min(availW / bw, availH / bh);
+  const pxPerCell = baseScale * cam.scale;
+
+  const dw = bw * pxPerCell;
+  const dh = bh * pxPerCell;
+  const ox = (vw - dw) / 2 + cam.x;
+  const oy = (vh - dh) / 2 - 20 + cam.y;
+
+  // Draw crisp pixel occupancy grid
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(mapImageCanvas, ox, oy, dw, dh);
+  ctx.restore();
+
+  const worldToScreen = (wx, wy) => {
+    const gx = (wx - m.origin_x) / m.resolution;
+    const gy = (wy - m.origin_y) / m.resolution;
+    return [ox + (gx - minX) * pxPerCell, oy + (maxY - gy) * pxPerCell];
+  };
+  lastMapTransform = { ox, oy, pxPerCell, minX, maxY, originX: m.origin_x, originY: m.origin_y, res: m.resolution };
+
+  // Draw Saved Rooms, No-Go Zones & Active Clean Zone
+  const drawZoneRect = (z, isDraft, badgeNum) => {
+    const [sx1, sy1] = worldToScreen(z.x1, z.y1);
+    const [sx2, sy2] = worldToScreen(z.x2, z.y2);
+    const rx = Math.min(sx1, sx2), ry = Math.min(sy1, sy2);
+    const rw = Math.abs(sx2 - sx1), rh = Math.abs(sy2 - sy1);
+    ctx.save();
+    if (z.type === 'room') {
+      const c = z.color || '#2d8a61';
+      ctx.fillStyle = c + '24'; // subtle translucent tint
+      ctx.strokeStyle = c + '99';
+      ctx.lineWidth = 1.6;
+      if (isDraft) ctx.setLineDash([5, 4]);
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeRect(rx, ry, rw, rh);
+      if (z.name && rw > 24 && rh > 16) {
+        ctx.font = '600 12px -apple-system, system-ui, sans-serif';
+        const tw = ctx.measureText(z.name).width;
+        const px = rx + rw / 2, py = ry + rh / 2;
+        const bw = tw + 14, bh = 22;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(px - bw / 2, py - bh / 2, bw, bh, 11) : ctx.rect(px - bw / 2, py - bh / 2, bw, bh);
+        ctx.fill();
+        ctx.strokeStyle = c;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([]);
+        ctx.stroke();
+        ctx.fillStyle = '#1c1917';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(z.name, px, py + 0.5);
+      }
+    } else if (z.type === 'nogo') {
+      ctx.fillStyle = 'rgba(201, 74, 74, 0.22)';
+      ctx.strokeStyle = '#c94a4a';
+      ctx.lineWidth = 2;
+      if (isDraft) ctx.setLineDash([6, 4]);
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeRect(rx, ry, rw, rh);
+      if (badgeNum && !isDraft) {
+        const px = rx + rw / 2, py = ry + rh / 2;
+        const label = '#' + badgeNum;
+        ctx.font = '700 11px -apple-system, system-ui, sans-serif';
+        const tw = ctx.measureText(label).width;
+        const bw = Math.max(22, tw + 10), bh = 20;
+        ctx.fillStyle = '#c94a4a';
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(px - bw / 2, py - bh / 2, bw, bh, 10) : ctx.rect(px - bw / 2, py - bh / 2, bw, bh);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, px, py + 0.5);
+      }
+    } else {
+      ctx.fillStyle = 'rgba(45, 138, 97, 0.18)';
+      ctx.strokeStyle = '#2d8a61';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeRect(rx, ry, rw, rh);
+    }
+    ctx.restore();
+  };
+  // Draw room labels underneath No-Go and Clean zones
+  savedZones.filter(z => z.type === 'room').forEach(z => drawZoneRect(z, false, 0));
+  let nogoIdx = 0;
+  savedZones.filter(z => z.type !== 'room').forEach(z => {
+    nogoIdx++;
+    drawZoneRect(z, false, nogoIdx);
+  });
+  if (pendingCleanZone) drawZoneRect(pendingCleanZone, false, 0);
+  if (drawDraft) drawZoneRect(drawDraft, true, 0);
+
+  // Draw Cleaning Trail (robot_path)
+  if (showTrail && m.trail && m.trail.length > 1) {
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = th.trail;
+    ctx.lineWidth = Math.max(2, Math.min(6, pxPerCell * 0.45));
+    ctx.beginPath();
+    m.trail.forEach((pt, idx) => {
+      const [sx, sy] = worldToScreen(pt[0], pt[1]);
+      if (idx === 0) ctx.moveTo(sx, sy);
+      else ctx.lineTo(sx, sy);
+    });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw Charging Dock Marker
+  if (m.has_dock && m.resolution > 0) {
+    const [dx, dy] = worldToScreen(m.dock_x, m.dock_y);
+    ctx.save();
+    ctx.fillStyle = th.dock;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(dx, dy, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 11px system-ui';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('⚡', dx, dy + 0.5);
+    ctx.restore();
+  }
+
+  // Draw Live Robot Puck + Heading Cone
+  const lcm = lastState?.lcm;
+  const poseX = (lcm && lcm.has_pose) ? lcm.pose_x : m.pose_x;
+  const poseY = (lcm && lcm.has_pose) ? lcm.pose_y : m.pose_y;
+  const poseYaw = (lcm && lcm.has_pose) ? lcm.pose_yaw : m.pose_yaw;
+  if ((m.has_pose || lcm?.has_pose) && m.resolution > 0) {
+    const [rx, ry] = worldToScreen(poseX, poseY);
+    const rRad = Math.max(9, Math.min(18, pxPerCell * 3.4));
+    ctx.save();
+
+    const grad = ctx.createRadialGradient(rx, ry, rRad * 0.4, rx, ry, rRad * 2.1);
+    grad.addColorStop(0, th.robotHalo);
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(rx, ry, rRad * 2.1, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(rx, ry, rRad, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = th.robotRing;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = th.robotRing;
+    ctx.beginPath(); ctx.arc(rx, ry, rRad * 0.34, 0, Math.PI * 2); ctx.fill();
+
+    const ang = -poseYaw;
+    ctx.strokeStyle = th.robotRing;
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(rx + Math.cos(ang) * (rRad * 0.4), ry + Math.sin(ang) * (rRad * 0.4));
+    ctx.lineTo(rx + Math.cos(ang) * (rRad * 1.15), ry + Math.sin(ang) * (rRad * 1.15));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  document.getElementById('chipMeta').textContent =
+    `${(m.width * m.resolution).toFixed(1)} × ${(m.height * m.resolution).toFixed(1)} m · Pose (${poseX.toFixed(2)}, ${poseY.toFixed(2)})`;
+}
+
+function drawRadarView(vw, vh) {
+  const th = curThemeObj();
+  const cx = vw / 2 + cam.x;
+  const cy = vh / 2 - 20 + cam.y;
+  const maxMM = parseInt(document.getElementById('zoomSel').value, 10) || 4500;
+  const radius = Math.min(vw, vh - 220) * 0.44 * cam.scale;
+
+  ctx.strokeStyle = th.emptyRing;
+  ctx.lineWidth = 1;
+  ctx.fillStyle = th.textMut;
+  ctx.font = '11px system-ui';
+  const step = maxMM <= 3000 ? 500 : 1000;
+  for (let m = step; m <= maxMM; m += step) {
+    const r = (m / maxMM) * radius;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillText((m / 1000).toFixed(1) + 'm', cx + 5, cy - r + 13);
+  }
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - radius); ctx.lineTo(cx, cy + radius);
+  ctx.moveTo(cx - radius, cy); ctx.lineTo(cx + radius, cy);
+  ctx.stroke();
+
+  ctx.fillStyle = th.emptyCenter;
+  ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+
+  const pts = lastLidar.points || [];
+  for (const p of pts) {
+    const rad = (p.a - 90) * Math.PI / 180;
+    const r = Math.min(p.d, maxMM) / maxMM * radius;
+    const x = cx + Math.cos(rad) * r;
+    const y = cy + Math.sin(rad) * r;
+    const alpha = Math.min(1, 0.4 + (p.q / 40));
+    ctx.fillStyle = `rgba(${th.radarPt}, ${alpha.toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(x, y, 2.3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  document.getElementById('chipMeta').textContent =
+    lastLidar.count > 0 || lastLidar.running
+      ? `${lastLidar.running ? 'LIVE' : 'Standbild'} · ${lastLidar.rpm.toFixed(0)} RPM · ${lastLidar.count} Punkte`
+      : 'Direkt-Lidar (in Einstellungen starten)';
+}
+
+// --- Diagnostics / Drawer Controls ---
+function toggleMotorLock() {
+  const en = document.getElementById('chkMotUnlock').checked;
+  document.querySelectorAll('.mot-btn').forEach(b => b.disabled = !en);
+}
+const MP3_LABELS = {
+  "Q003.mp3": "Eingeschaltet.",
+  "Q004.mp3": "Verbunden.",
+  "Q005.mp3": "WLAN wurde zurückgesetzt…",
+  "Q006.mp3": "Initialisieren.",
+  "Q007.mp3": "Machen Sie eine Pause.",
+  "Q008.mp3": "Reinigen macht mich glücklich.",
+  "Q009.mp3": "Okay, ich werde hier reinigen.",
+  "Q010.mp3": "Reinigungsaufgabe abgeschlossen. Ich fahre zur Ladestation.",
+  "Q011.mp3": "Niedriger Batteriestand. Ich fahre zur Ladestation.",
+  "Q012.mp3": "Beginn des Ladevorgangs.",
+  "Q013.mp3": "Der Ladevorgang wird pausiert.",
+  "Q014.mp3": "Wird geladen.",
+  "Q016.mp3": "Voll aufgeladen. Reinigung wird fortgesetzt.",
+  "Q017.mp3": "Niedriger Batteriestand. Bitte versuchen Sie es später noch einmal.",
+  "Q018.mp3": "Firmware-Aktualisierung wird gestartet.",
+  "Q019.mp3": "Firmware wurde aktualisiert.",
+  "Q020.mp3": "Der Staubbehälter wurde entfernt.",
+  "Q021.mp3": "Der Staubbehälter wurde eingesetzt.",
+  "Q022.mp3": "Auf Wiedersehen!",
+  "Q023.mp3": "Kartenfehler. Die Route wird erneut geplant.",
+  "Q024.mp3": "Der Staubbehälter fehlt.",
+  "Q025.mp3": "Mein Radar scheint blockiert zu sein.",
+  "Q026.mp3": "Bitte starten Sie mich erneut von einer anderen Position aus.",
+  "Q027.mp3": "Bitte reinigen Sie die Fallschutzsensoren…",
+  "Q028.mp3": "Bitte reinigen Sie den frontalen Kollisionssensor…",
+  "Q029.mp3": "Bitte reinigen Sie den rechten Seitensensor…",
+  "Q030.mp3": "Bitte reinigen Sie das obere Radar…",
+  "Q031.mp3": "Ich stecke fest. Bitte starte mich erneut…",
+  "Q032.mp3": "Der Staubbehälter ist voll…",
+  "Q033.mp3": "Bitte reinigen Sie den Staubbehälter und den Filter.",
+  "Q034.mp3": "Ich stecke fest, bitte starten Sie mich erneut…",
+  "Q035.mp3": "Unebener Untergrund. Bitte auf ebenem Boden starten.",
+  "Q036.mp3": "Das Antriebsrad scheint blockiert zu sein.",
+  "Q037.mp3": "Die Zentralbürste scheint blockiert zu sein.",
+  "Q038.mp3": "Die Seitenbürste scheint blockiert zu sein.",
+  "Q039.mp3": "Ladevorgang fehlgeschlagen. Ladestation nicht gefunden.",
+  "Q040.mp3": "Fehlfunktion. Bitte neu starten.",
+  "Q041.mp3": "Etwas ist schief gelaufen. Bitte ausschalten.",
+  "Q042.mp3": "Niedriger Batteriestand. Bitte aufladen.",
+  "Q043.mp3": "Auf der Ladestation kann ich nicht ausgeschaltet werden.",
+  "Q044.mp3": "Okay, ich werde diesen Bereich reinigen.",
+  "Q045.mp3": "Hier bin ich.",
+  "Q046.mp3": "Okay, ich werde dort reinigen.",
+  "Q047.mp3": "Es ist Zeit, den Reinigungsplan abzuarbeiten.",
+  "Q055.mp3": "Ich komme später wieder.",
+  "Q058.mp3": "Diese Tür scheint geschlossen zu sein.",
+  "Q059.mp3": "Bitte entfernen Sie umgebende Hindernisse.",
+  "Q066.mp3": "Lüfter funktioniert nicht ordnungsgemäß.",
+  "Q070.mp3": "Firmware-Aktualisierung fehlgeschlagen.",
+  "Q072.mp3": "Position konnte nicht bestimmt werden. Reinigung nicht möglich.",
+  "Q073.mp3": "Position nicht bestimmt & Ladestation nicht gefunden.",
+  "Q074.mp3": "Der Wassertank wurde entfernt.",
+  "Q075.mp3": "Der Wassertank wurde eingesetzt.",
+  "Q079.mp3": "Verbindung wird hergestellt.",
+  "Q081.mp3": "Bitte starten Sie mich erneut an einem anderen Ort.",
+  "Q089.mp3": "Der Saugroboter steckt fest und versucht sich zu befreien.",
+  "Q090.mp3": "Der Durchgang ist blockiert. Versuche einen anderen Weg.",
+  "Q091.mp3": "Saugroboter startet. Bitte warten.",
+  "Q092.mp3": "Start der geplanten Reinigung.",
+  "Q093.mp3": "Benutzerdefinierte Reinigung.",
+  "Q094.mp3": "Regionale Einstellung festgelegt.",
+  "Q100.mp3": "Weckalarm.",
+  "Q103.mp3": "Das Passwort ist falsch (WLAN).",
+  "Q104.mp3": "Position nicht bestimmt. Reinigung ausgesetzt.",
+  "Q107.mp3": "Lautstärke eingestellt.",
+  "Q110.mp3": "Wechsel in den Wischmodus.",
+  "Q111.mp3": "Wassertank entfernt. Wischmodus wird beendet.",
+  "Q112.mp3": "Bitte Wassertank wieder einsetzen und erneut starten.",
+  "Q113.mp3": "Wasserfüllstand niedrig. Bitte Wassertank auffüllen.",
+  "Q114.mp3": "Fernsteuerung eingeschaltet.",
+  "Q115.mp3": "Fernsteuerung ausgeschaltet.",
+  "Q116.mp3": "Bitte leeren Sie den Staubbehälter.",
+  "Q117.mp3": "Bitte reinigen Sie die Fallschutzsensoren (sicherer Ort).",
+  "Q118.mp3": "Bitte entfernen Sie Hindernisse um die Ladestation.",
+  "Q119.mp3": "Bitte wischen Sie den frontalen Kollisionssensor ab.",
+  "Q120.mp3": "Bitte sicherstellen, dass das obere Radar nicht blockiert ist.",
+  "Q121.mp3": "Aufgeladen, bereit, die Reinigung fortzusetzen.",
+  "Q122.mp3": "Vor Upgrade in Ladestation setzen (>20% Akku).",
+  "Q123.mp3": "Während der Aktualisierung nicht verwenden.",
+  "Q124.mp3": "Bitte aktualisieren Sie die Firmware erneut.",
+  "Q125.mp3": "Bitte wieder auf den Boden stellen und erneut starten.",
+  "Q126.mp3": "Kann den gewünschten Bereich nicht erreichen.",
+  "Q127.mp3": "Bitte außerhalb der Sperrzone erneut starten.",
+  "Q128.mp3": "Der Akku ist beschädigt oder nicht installiert.",
+  "Q129.mp3": "Wasserpumpe blockiert.",
+  "Q130.mp3": "Bitte entfernen Sie den frontalen Bumper.",
+  "Q131.mp3": "Bitte prüfen, ob sich das obere Radar dreht.",
+  "Q132.mp3": "Radar empfängt keine Daten.",
+  "Q133.mp3": "Bitte prüfen, ob das obere Radar blockiert ist.",
+  "Q134.mp3": "Ungewöhnliche Funktionen des Radars.",
+  "Q135.mp3": "Radarabdeckung steckt fest. Bitte hilf mir.",
+  "Q136.mp3": "Verbindung zum Router fehlgeschlagen.",
+  "Q137.mp3": "Verbindung zum Cloud-Server fehlgeschlagen.",
+  "Q138.mp3": "Verbindung zum lokalen Netzwerk fehlgeschlagen.",
+  "Q139.mp3": "Benutzer- und Passwortinformationen nicht erhalten.",
+  "Q140.mp3": "Lange nicht betriebsbereit. Betriebsmodus verlassen.",
+  "Q141.mp3": "Fernsteuerung gekoppelt.",
+  "Q142.mp3": "Fernsteuerung entkoppelt.",
+  "Q143.mp3": "Es ist Zeit aufzustehen.",
+  "Q144.mp3": "Standorteinstellungen.",
+  "Q145.mp3": "Standorteinstellungen festgelegt.",
+  "Q146.mp3": "Ton an.",
+  "Q147.mp3": "Ton aus.",
+  "Q148.mp3": "Wischen wird gestartet.",
+  "Q149.mp3": "Wischen wird fortgesetzt.",
+  "Q150.mp3": "Wischen abgeschlossen. Ich fahre zur Ladestation.",
+  "Q151.mp3": "Wischmodus. Saugleistung nicht veränderbar.",
+  "Q152.mp3": "Vibrationsantrieb am Wassertank defekt.",
+  "Q153.mp3": "Antriebsmotor links defekt.",
+  "Q154.mp3": "Antriebsmotor rechts defekt.",
+  "Q155.mp3": "Antriebsmotor Seitenbürste defekt.",
+  "Q156.mp3": "Antriebsmotor Zentralbürste defekt.",
+  "Q157.mp3": "Motor des Lüfters defekt.",
+  "Q158.mp3": "Motor der Wasserpumpe defekt.",
+  "Q159.mp3": "Ladefunktion fehlerhaft.",
+  "Q160.mp3": "Bitte unteren Schalter einschalten.",
+  "Q161.mp3": "Leises Level.",
+  "Q162.mp3": "Standard-Level.",
+  "Q163.mp3": "Power-Level.",
+  "Q164.mp3": "Max-Level.",
+  "Q165.mp3": "Niedriger Wasserstand.",
+  "Q166.mp3": "Mittlerer Wasserstand.",
+  "Q167.mp3": "Hoher Wasserstand.",
+  "Q168.mp3": "Gerät wird aufgeladen. In gewünschten Bereich stellen.",
+  "Q169.mp3": "Bitte seitlichen Schalter einschalten."
+};
+
+let voiceEnabledState = true;
+const SVG_VOICE_ON = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+const SVG_VOICE_OFF = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+
+function renderAudioStatus(a) {
+  if (!a) return;
+  voiceEnabledState = !!a.voice_enabled;
+  const topBtn = document.getElementById('btnVoiceToggle');
+  const ico = document.getElementById('icoVoice');
+  if (topBtn && ico) {
+    topBtn.classList.toggle('active', voiceEnabledState);
+    ico.innerHTML = voiceEnabledState ? SVG_VOICE_ON : SVG_VOICE_OFF;
+    topBtn.title = voiceEnabledState ? 'Sprachausgabe ist AN (klicken zum Ausschalten)' : 'Sprachausgabe ist AUS (klicken zum Einschalten)';
+  }
+  const badge = document.getElementById('voiceBadge');
+  const dBtn = document.getElementById('btnVoiceDrawer');
+  if (badge) {
+    badge.className = voiceEnabledState ? 'badge ok' : 'badge';
+    badge.textContent = voiceEnabledState ? 'AN' : 'AUS';
+  }
+  if (dBtn) {
+    dBtn.className = voiceEnabledState ? 'btn-sm pri' : 'btn-sm';
+    dBtn.textContent = voiceEnabledState ? '🔊 Aktiviert' : '🔇 Ausgeschaltet';
+  }
+  const sub = document.getElementById('subAudio');
+  if (sub) {
+    const c = a.custom_count ? ` · ${a.custom_count} eigene` : '';
+    sub.textContent = (voiceEnabledState ? `Sprachausgabe AN (${a.volume}%)` : 'Sprachausgabe AUS') + c;
+  }
+  const vr = document.getElementById('volRange');
+  if (vr && document.activeElement !== vr && a.volume) {
+    vr.value = a.volume;
+    const vl = document.getElementById('volLbl');
+    if (vl) vl.textContent = a.volume + '%';
+  }
+}
+
+async function toggleVoice() {
+  const next = !voiceEnabledState;
+  try {
+    const r = await fetch('/api/audio/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ voice_enabled: next })
+    });
+    const d = await r.json();
+    if (d.ok && d.audio) {
+      renderAudioStatus(d.audio);
+      toast(next ? 'Sprachausgabe aktiviert' : 'Sprachausgabe deaktiviert');
+    }
+  } catch (e) { toast('Audio-Einstellung fehlgeschlagen'); }
+}
+
+async function saveVoiceVol() {
+  const v = parseInt(document.getElementById('volRange').value, 10) || 70;
+  try {
+    const r = await fetch('/api/audio/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ volume: v })
+    });
+    const d = await r.json();
+    if (d.ok && d.audio) {
+      renderAudioStatus(d.audio);
+      toast(`Lautstärke gespeichert (${v}%)`);
+    }
+  } catch (e) {}
+}
+
+function renderCustomMp3s(list) {
+  const box = document.getElementById('customMp3List');
+  if (!box) return;
+  if (!list || !list.length) {
+    box.innerHTML = 'Noch keine eigenen MP3s hochgeladen.';
+    return;
+  }
+  box.innerHTML = list.map(f => {
+    const safe = f.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+    const jsArg = JSON.stringify(f);
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:9px;background:var(--surface-solid);border:1px solid var(--border);">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:500;" title="${safe}">🎵 ${safe}</span>
+      <span style="display:flex;gap:5px;flex-shrink:0;">
+        <button class="btn-sm good" onclick='playCustomMp3(${jsArg})'>▶</button>
+        <button class="btn-sm danger" onclick='deleteCustomMp3(${jsArg})'>✕</button>
+      </span>
+    </div>`;
+  }).join('');
+}
+
+async function uploadMp3() {
+  const inp = document.getElementById('mp3UploadInput');
+  const btn = document.getElementById('btnMp3Upload');
+  if (!inp || !inp.files || !inp.files.length) { toast('Bitte zuerst eine MP3-Datei wählen'); return; }
+  const file = inp.files[0];
+  if (file.size > 3 * 1024 * 1024) { toast('Datei zu groß (max. 3 MB)'); return; }
+  const fd = new FormData();
+  fd.append('file', file);
+  btn.disabled = true;
+  btn.textContent = 'Lädt…';
+  try {
+    const r = await fetch('/api/audio/upload', { method: 'POST', body: fd });
+    const d = await r.json();
+    if (d.ok) {
+      inp.value = '';
+      renderCustomMp3s(d.custom_files || []);
+      toast(`Hochgeladen: ${d.file}`);
+    } else {
+      toast('Upload-Fehler: ' + (d.error || 'unbekannt'));
+    }
+  } catch (e) { toast('Upload fehlgeschlagen'); }
+  btn.disabled = false;
+  btn.textContent = '⬆ Hochladen';
+}
+
+async function playCustomMp3(f) {
+  const v = document.getElementById('volRange').value;
+  const r = await fetch(`/api/audio/play?file=${encodeURIComponent('custom/' + f)}&vol=${v}`);
+  const d = await r.json();
+  toast(d.ok ? `Spiele ${f} (${v}%)` : 'Audio-Fehler');
+}
+
+async function deleteCustomMp3(f) {
+  if (!confirm(`"${f}" vom Roboter löschen?`)) return;
+  const r = await fetch('/api/audio/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ file: f })
+  });
+  const d = await r.json();
+  if (d.ok) {
+    renderCustomMp3s(d.custom_files || []);
+    toast(`Gelöscht: ${f}`);
+  } else {
+    toast('Löschen fehlgeschlagen');
+  }
+}
+
+async function loadMp3s() {
+  try {
+    const r = await fetch('/api/audio/list');
+    const d = await r.json();
+    document.getElementById('mp3Sel').innerHTML =
+      (d.files || []).map(f => {
+        const lbl = MP3_LABELS[f] ? `${f} – ${MP3_LABELS[f]}` : f;
+        return `<option value="${f}">${lbl}</option>`;
+      }).join('');
+    renderCustomMp3s(d.custom_files || []);
+    if (typeof d.voice_enabled === 'boolean') {
+      renderAudioStatus({ voice_enabled: d.voice_enabled, volume: d.volume || 70, custom_count: (d.custom_files || []).length });
+    }
+  } catch (e) {}
+}
+async function playMp3() {
+  const f = document.getElementById('mp3Sel').value;
+  const v = document.getElementById('volRange').value;
+  if (!f) return;
+  const r = await fetch(`/api/audio/play?file=${encodeURIComponent(f)}&vol=${v}`);
+  const d = await r.json();
+  toast(d.ok ? `Spiele ${f} (${v}%)` : 'Audio-Fehler');
+}
+async function stopMp3() {
+  await fetch('/api/audio/stop');
+  toast('Wiedergabe gestoppt');
+}
+async function sendLed(t, b1, b2) {
+  const r = await fetch(`/api/mcu/led?t=${t}&b1=${b1}&b2=${b2}`);
+  const d = await r.json();
+  toast(d.ok ? `LED gesendet (${t},${b1},${b2})` : 'LED-Fehler');
+}
+async function queryMcuInfo() {
+  const r = await fetch('/api/mcu/info');
+  renderInfo(await r.json());
+  toast('MCU Info aktualisiert');
+}
+async function drive(l, r) { await fetch(`/api/mcu/wheels?l=${l}&r=${r}`); }
+async function emergencyStop() {
+  await fetch('/api/mcu/stop');
+  await fetch('/api/robot/stop');
+  toast('NOT-AUS ausgelöst');
+}
+async function toggleLidar() {
+  setCanvasMode('radar');
+  await fetch(lastLidar.running ? '/api/lidar/stop' : '/api/lidar/start');
+}
+async function singleScan() {
+  setCanvasMode('radar');
+  const btn = document.getElementById('btnSingle');
+  btn.disabled = true;
+  toast('Einzel-Scan läuft (~2,2 s)…');
+  try {
+    const r = await fetch('/api/lidar/scan');
+    lastLidar = await r.json();
+    renderFrame();
+  } finally { btn.disabled = false; }
+}
+async function startSlam() {
+  const r = await fetch('/api/lcm/slam/start');
+  const d = await r.json();
+  toast(d.ok ? 'SLAM-Stack gestartet' : ('Fehler: ' + d.error));
+}
+async function stopSlam() {
+  await fetch('/api/lcm/slam/stop');
+  toast('SLAM gestoppt (Direkt-Modus)');
+}
+async function pubLcmInt8() {
+  const ch = document.getElementById('lcmCh').value.trim();
+  const val = document.getElementById('lcmVal').value.trim();
+  if (!ch) return;
+  const r = await fetch(`/api/lcm/pub/int8?ch=${encodeURIComponent(ch)}&val=${encodeURIComponent(val)}`);
+  const d = await r.json();
+  toast(d.ok ? `Gesendet: ${ch} = ${val}` : 'Sendefehler');
+}
+
+function renderInfo(info) {
+  if (!info) return;
+  const lines = [];
+  if (info.device_ascii) lines.push(`Device (0x40): ${info.device_ascii}`);
+  if (info.rtc_hex) lines.push(`RTC    (0x47): ${info.rtc_hex}`);
+  if (info.last_reply) lines.push(`Antwort: ${info.last_reply}`);
+  if (lines.length) document.getElementById('mcuInfoBox').textContent = lines.join('\n');
+}
+
+async function loadWifi() {
+  try {
+    const r = await fetch('/api/wifi/status');
+    const d = await r.json();
+    document.getElementById('wifiCurSsid').textContent = d.ssid || '–';
+    document.getElementById('wifiCurIp').textContent = d.ip || '–';
+    const sw = document.getElementById('subWifi');
+    if (sw && d.ssid) sw.textContent = `${d.ssid} · ${d.ip || ''}`;
+    const b = document.getElementById('wifiCurBadge');
+    b.textContent = d.ap_mode ? 'FALLBACK-AP' : (d.state || '–');
+    b.className = 'badge ' + (d.state === 'COMPLETED' ? 'ok' : 'warn');
+    const exitBtn = document.getElementById('btnExitAP');
+    if (exitBtn) exitBtn.style.display = d.ap_mode ? 'inline-block' : 'none';
+
+    const box = document.getElementById('wifiSavedList');
+    const nets = d.networks || [];
+    if (!nets.length) {
+      box.textContent = 'Keine gespeicherten Netzwerke gefunden.';
+    } else {
+      box.innerHTML = nets.map(n => `
+        <div class="lcm-item" style="font-family:inherit;">
+          <div>
+            <strong>${escHtml(n.ssid || ('#' + n.id))}</strong>
+            ${n.current ? '<span class="badge ok" style="margin-left:6px;">Aktiv</span>' : ''}
+          </div>
+          <div class="row" style="gap:5px;">
+            ${n.current ? '' : `<button class="btn-sm" onclick="selectWifi(${Number(n.id)})">Verbinden</button>`}
+            ${nets.length > 1 ? `<button class="btn-sm danger" onclick="removeWifi(${Number(n.id)})">✕</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+  } catch (e) {}
+}
+
+async function scanWifi() {
+  const btn = document.getElementById('btnWifiScan');
+  btn.disabled = true;
+  btn.textContent = 'Suche…';
+  try {
+    const r = await fetch('/api/wifi/scan');
+    const d = await r.json();
+    const list = document.getElementById('wifiScanList');
+    if (!d.ok || !d.networks || !d.networks.length) {
+      list.innerHTML = '<div style="font-size:0.76rem;color:var(--muted);">Keine Netzwerke gefunden.</div>';
+    } else {
+      list.innerHTML = d.networks.slice(0, 10).map(n => {
+        const safeSsid = escHtml(n.ssid);
+        const safeSec = escHtml(n.security);
+        return `<div class="lcm-item" style="font-family:inherit;cursor:pointer;" data-ssid="${safeSsid}" onclick="pickWifi(this.dataset.ssid)">
+          <span><strong>${safeSsid}</strong> <span style="color:var(--muted);font-size:0.72rem;">(${safeSec})</span></span>
+          <span style="color:var(--accent);font-size:0.75rem;">${Number(n.signal)} dBm</span>
+        </div>`;
+      }).join('');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔍 Suchen';
+  }
+}
+
+function pickWifi(ssid) {
+  document.getElementById('wifiSsid').value = ssid;
+  document.getElementById('wifiPass').focus();
+  toast(`WLAN ausgewählt: ${ssid}`);
+}
+
+async function saveWifi() {
+  const ssid = document.getElementById('wifiSsid').value.trim();
+  const password = document.getElementById('wifiPass').value;
+  const connect_now = document.getElementById('wifiConnNow').checked;
+  const msg = document.getElementById('wifiMsg');
+  if (!ssid) { msg.textContent = 'Bitte SSID eingeben.'; return; }
+  msg.textContent = 'Speichere…';
+  try {
+    const r = await fetch('/api/wifi/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ssid, password, connect_now })
+    });
+    const d = await r.json();
+    if (d.ok) {
+      msg.textContent = connect_now ? 'Gespeichert – verbinde…' : 'Gespeichert!';
+      document.getElementById('wifiPass').value = '';
+      toast(connect_now ? `Wechsle zu ${ssid}…` : `WLAN ${ssid} gespeichert`);
+      loadWifi();
+    } else {
+      msg.textContent = 'Fehler: ' + (d.error || 'unbekannt');
+    }
+  } catch (e) {
+    msg.textContent = 'Netzwerkfehler';
+  }
+}
+
+async function exitAP() {
+  toast('Beende Fallback-AP & verbinde Heim-WLAN…');
+  await fetch('/api/wifi/exit_ap');
+}
+
+async function selectWifi(id) {
+  toast('Wechsle WLAN…');
+  await fetch(`/api/wifi/select?id=${id}`);
+  setTimeout(loadWifi, 3500);
+}
+
+async function removeWifi(id) {
+  const r = await fetch(`/api/wifi/remove?id=${id}`);
+  const d = await r.json();
+  if (d.ok) {
+    toast('WLAN entfernt');
+    loadWifi();
+  } else {
+    toast('Fehler: ' + (d.error || 'nicht möglich'));
+  }
+}
+
+async function loadMqtt() {
+  try {
+    const r = await fetch('/api/mqtt/config');
+    const d = await r.json();
+    if (d.config) {
+      document.getElementById('mqttEn').checked = !!d.config.enabled;
+      document.getElementById('mqttBroker').value = d.config.broker || '';
+      document.getElementById('mqttUser').value = d.config.username || '';
+      const passEl = document.getElementById('mqttPass');
+      passEl.value = '';
+      passEl.placeholder = d.has_password ? 'Passwort gespeichert (leer lassen zum Behalten)' : 'Passwort (optional)';
+      document.getElementById('mqttPrefix').value = d.config.prefix || 'qihoo360s7';
+    }
+    if (d.status) renderMqttStatus(d.status);
+  } catch (e) {}
+}
+async function saveMqtt() {
+  const payload = {
+    enabled: document.getElementById('mqttEn').checked,
+    broker: document.getElementById('mqttBroker').value,
+    username: document.getElementById('mqttUser').value,
+    password: document.getElementById('mqttPass').value,
+    prefix: document.getElementById('mqttPrefix').value || 'qihoo360s7'
+  };
+  const r = await fetch('/api/mqtt/config', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const d = await r.json();
+  document.getElementById('mqttMsg').textContent = d.ok ? 'Gespeichert' : ('Fehler: ' + d.error);
+  if (d.status) renderMqttStatus(d.status);
+}
+function renderMqttStatus(st) {
+  const b = document.getElementById('mqttBadge');
+  const sub = document.getElementById('subHA');
+  if (!st.enabled) { b.className = 'badge'; b.textContent = 'Deaktiviert'; if (sub) sub.textContent = 'Deaktiviert'; }
+  else if (st.connected) { b.className = 'badge ok'; b.textContent = 'Verbunden'; if (sub) sub.textContent = 'Verbunden (' + st.broker + ')'; }
+  else { b.className = 'badge warn'; b.textContent = st.last_error ? 'Fehler' : 'Verbinde…'; if (sub) sub.textContent = b.textContent; }
+}
+
+// --- Live SSE State Updates ---
+function applyState(d) {
+  lastState = d;
+  if (d.mqtt) renderMqttStatus(d.mqtt);
+  if (d.audio) renderAudioStatus(d.audio);
+
+  // System stats
+  if (d.sys) {
+    document.getElementById('wifiTxt').textContent = `${d.sys.wifi_dbm} dBm`;
+    document.getElementById('kWifi').textContent = `${d.sys.wifi_dbm} dBm`;
+    document.getElementById('kRam').textContent = `${Math.round(d.sys.mem_kb / 1024)} MB`;
+    document.getElementById('kUp').textContent = fmtUptime(d.sys.uptime);
+  }
+
+  // MCU & Battery (prefer live basic_sensor % during active SLAM)
+  let onDock = false;
+  const slamActiveBat = !!(d.lcm && d.lcm.rob_running && d.lcm.slam_battery_pct > 0);
+  if (d.mcu || slamActiveBat) {
+    const m = d.mcu;
+    const volt = m ? m.voltage : 0;
+    onDock = m ? ((m.flags.b35 & 16) !== 0 && !d.lcm?.rob_running) : false;
+    const pct = slamActiveBat ? d.lcm.slam_battery_pct : voltageToPct(volt);
+    document.getElementById('kVolt').textContent = slamActiveBat ? `${pct}% (SLAM)` : `${volt.toFixed(1)} V`;
+    document.getElementById('batPill').title = slamActiveBat ? `Akku (SLAM): ${pct}%` : `Spannung: ${volt.toFixed(1)} V${onDock ? ' (auf Ladestation)' : ''}`;
+    const fill = document.getElementById('batFill');
+    if (pct === null) {
+      document.getElementById('batTxt').textContent = `${volt.toFixed(1)} V`;
+      fill.style.width = '100%';
+      fill.className = 'bat-fill mid';
+    } else {
+      document.getElementById('batTxt').textContent = slamActiveBat
+        ? `${pct}%`
+        : `${onDock ? '⚡ ' : ''}${pct}% · ${volt.toFixed(1)}V`;
+      fill.style.width = Math.max(6, pct) + '%';
+      fill.className = 'bat-fill' + (pct <= 20 ? ' low' : pct <= 45 ? ' mid' : '');
+    }
+    if (!m) { /* skip direct MCU fields if none yet */ } else {
+
+    document.getElementById('wallVal').textContent = m.wall;
+    document.getElementById('kWheels').textContent = `${m.wheel_mm_s.l} / ${m.wheel_mm_s.r}`;
+    document.getElementById('kCurr').textContent = `${m.currents.wl}/${m.currents.wr}/${m.currents.sb}/${m.currents.mb}`;
+    document.getElementById('kAcc').textContent = `${m.imu.ax}, ${m.imu.ay}, ${m.imu.az}`;
+    document.getElementById('kGyro').textContent = `${m.imu.gx}, ${m.imu.gy}, ${m.imu.gz}`;
+
+    const f = m.flags;
+    document.getElementById('flagBadges').innerHTML = [
+      `<span class="badge ${f.bumper_l ? 'warn' : 'ok'}">Bumper L: ${f.bumper_l ? 'AKTIV' : 'OK'}</span>`,
+      `<span class="badge ${f.bumper_r ? 'warn' : 'ok'}">Bumper R: ${f.bumper_r ? 'AKTIV' : 'OK'}</span>`,
+      `<span class="badge ${f.lidar_bumper ? 'warn' : 'ok'}">Angehoben: ${f.lidar_bumper ? 'JA' : 'Am Boden'}</span>`,
+      `<span class="badge ${f.dustbin_removed ? 'warn' : 'ok'}">Staubbox: ${f.dustbin_removed ? 'FEHLT' : 'DRIN'}</span>`,
+      `<span class="badge ${onDock ? 'ok' : ''}">Station: ${onDock ? 'ANGEDOCKT' : 'FREI'}</span>`
+    ].join('');
+
+    const labels = ['Links', 'Mitte-L', 'Mitte-R', 'Rechts'];
+    document.getElementById('cliffBars').innerHTML = m.cliff.map((v, i) => {
+      const pctC = Math.min(100, Math.round((v / 255) * 100));
+      return `<div class="cbar">${labels[i]}<div class="cbar-track"><div class="cbar-fill${v > 120 ? ' drop' : ''}" style="width:${pctC}%"></div></div>${v}</div>`;
+    }).join('');
+
+    document.getElementById('rawBytes').innerHTML = m.bytes.map((v, i) => {
+      const ch = (prevBytes[i] !== undefined && prevBytes[i] !== v) ? ' changed' : '';
+      return `<div class="byte${ch}"><div class="bidx">[${i}]</div><div class="bhex">${v.toString(16).padStart(2,'0')}</div><div class="bdec">${v}</div></div>`;
+    }).join('');
+    prevBytes = m.bytes.slice();
+    }
+  }
+
+  // LCM & Primary Action Button State
+  if (d.lcm) {
+    const l = d.lcm;
+    const running = l.rob_running || l.slam_running || l.nav_running;
+    const modeMap = {
+      idle: onDock ? 'Lädt auf Station' : 'Bereit',
+      mapping: 'Kartiert Wohnung…',
+      cleaning: 'Reinigt…',
+      manual: 'Manuelle Steuerung',
+      paused: 'Pausiert',
+      docking: 'Fährt zur Station…'
+    };
+    document.getElementById('statusTxt').textContent = modeMap[l.mode] || 'Bereit';
+    document.getElementById('statusDot').className =
+      'status-dot ' + ((l.mode === 'cleaning' || l.mode === 'mapping' || l.mode === 'docking') ? 'active' : 'online');
+
+    const btnP = document.getElementById('btnPrimary');
+    const lblP = document.getElementById('lblPrimary');
+    const icoP = document.getElementById('icoPrimary');
+    if (l.mode === 'cleaning' || l.mode === 'mapping' || l.mode === 'docking') {
+      btnP.classList.add('pause-state');
+      lblP.textContent = 'Pause';
+      icoP.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+    } else if (l.mode === 'paused') {
+      btnP.classList.remove('pause-state');
+      lblP.textContent = 'Fortfahren';
+      icoP.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+    } else {
+      btnP.classList.remove('pause-state');
+      lblP.textContent = 'Saubermachen';
+      icoP.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+    }
+    document.getElementById('btnStop').style.display = running ? 'inline-flex' : 'none';
+
+    if (l.fan_level) {
+      ['quiet', 'standard', 'turbo'].forEach(k => {
+        document.getElementById('fan-' + k)?.classList.toggle('active', k === l.fan_level);
+      });
+    }
+
+    // Diagnostics LCM panel
+    const procs = [];
+    if (l.rob_running) procs.push('rob');
+    if (l.slam_running) procs.push('slam');
+    if (l.nav_running) procs.push('nav');
+    const lb = document.getElementById('lcmBadge');
+    if (procs.length) { lb.className = 'badge ok'; lb.textContent = procs.join('+'); }
+    else if (l.listening) { lb.className = 'badge'; lb.textContent = 'Listener OK'; }
+    else { lb.className = 'badge warn'; lb.textContent = 'Inaktiv'; }
+    document.getElementById('lcmTotal').textContent = l.total_msgs || 0;
+    const box = document.getElementById('lcmChans');
+    if (l.channels && l.channels.length) {
+      box.innerHTML = l.channels.map(c =>
+        `<div class="lcm-item"><span><strong>${escHtml(c.name)}</strong> (${Number(c.last_len)}B)</span><span style="color:var(--green);">${Number(c.count)}×</span></div>`
+      ).join('');
+    }
+
+    // Poll 2D Map every ~1.2s when available
+    if (l.has_map && (Date.now() - lastMapFetch > 1200)) {
+      lastMapFetch = Date.now();
+      fetchSlamMap();
+    } else if (canvasMode === 'map' && lastMap) {
+      renderFrame(); // smooth live robot pose updates at 5 Hz!
+    }
+  }
+
+  if (d.power) {
+    const pb = document.getElementById('pwrBadge');
+    const mhz = d.power.max_freq_khz ? ` · ${Math.round(d.power.max_freq_khz / 1000)} MHz` : '';
+    let txt = `${d.power.cores_online}/4 Kerne` + (d.power.power_save ? ` · Eco${mhz}` : '');
+    if (d.power.auto_off_in_sec > 0) {
+      txt += ` · Aus in ${Math.ceil(d.power.auto_off_in_sec / 60)}m`;
+    }
+    pb.textContent = txt;
+    pb.className = 'badge ' + (d.power.power_save ? 'ok' : '');
+    const ss = document.getElementById('subSens');
+    if (ss) ss.textContent = txt;
+  }
+
+  if (d.button) {
+    const b = d.button;
+    document.getElementById('btnBadges').innerHTML = [
+      `<span class="badge ${b.power_pressed ? 'warn' : 'ok'}">Power: ${b.power_pressed ? 'GEDRÜCKT' : 'Bereit'}</span>`,
+      `<span class="badge ${b.home_pressed ? 'warn' : 'ok'}">Home: ${b.home_pressed ? 'GEDRÜCKT' : 'Bereit'}</span>`
+    ].join('');
+    if (b.last_event) {
+      document.getElementById('lastBtnTxt').textContent = 'Letzter Druck: ' + b.last_event;
+    }
+    if (lastButtonSeq !== null && b.seq > lastButtonSeq && b.last_event) {
+      toast('🔘 Taste: ' + b.last_event);
+    }
+    lastButtonSeq = b.seq;
+  }
+
+  if (d.info) renderInfo(d.info);
+  if (d.lidar) {
+    const btnLive = document.getElementById('btnLive');
+    btnLive.textContent = d.lidar.running ? '■ Live Stop' : '▶ Live-Scan';
+    btnLive.className = d.lidar.running ? 'btn-sm danger' : 'btn-sm good';
+    if (d.lidar.running || d.lidar.count > 0) {
+      lastLidar = d.lidar;
+      if (canvasMode === 'radar') renderFrame();
+    }
+  }
+}
+
+function connectSSE() {
+  const es = new EventSource('/api/events');
+  es.onopen = () => {
+    document.getElementById('statusDot').className = 'status-dot online';
+  };
+  es.onmessage = (ev) => {
+    try { applyState(JSON.parse(ev.data)); } catch (e) {}
+  };
+  es.onerror = () => {
+    document.getElementById('statusDot').className = 'status-dot';
+    document.getElementById('statusTxt').textContent = 'Reconnect…';
+  };
+}
+
+initTheme();
+resizeCanvas();
+loadMp3s();
+loadMqtt();
+loadZones();
+fetchSlamMap();
+connectSSE();
+</script>
+</body>
+</html>
