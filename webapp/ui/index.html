@@ -777,6 +777,9 @@
     <button class="icon-btn" id="btnZoneNoGo" onclick="toggleDrawMode('nogo')" title="Sperrzone auf Karte zeichnen">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg>
     </button>
+    <button class="icon-btn" id="btnZoneErase" onclick="toggleDrawMode('erase')" title="Messfehler auf der Karte wegradieren (nur Anzeige, Navigation bleibt unverändert)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H9l-5.3-5.3a1 1 0 0 1 0-1.4l9-9a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L12 20"/><path d="M7 11l6 6"/></svg>
+    </button>
     <button class="icon-btn" id="btnSaveMap" onclick="saveMapNow()" title="Aktuelle Karte dauerhaft speichern">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
     </button>
@@ -991,6 +994,18 @@
           </div>
           <div style="font-size:0.75rem;color:var(--muted);margin-top:10px;line-height:1.45;">
             Dein gewählter Look wird automatisch in diesem Browser gespeichert und passt auch die Farben der 2D-Karte an.
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-title">Karte aufräumen (nur Anzeige)</div>
+          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:0.8rem;color:var(--muted);">Einzelne Streupunkte (≤ 3 Pixel) ausblenden</span>
+            <button class="btn-sm pri" id="btnDespeckle" onclick="toggleDespeckle()">An</button>
+          </div>
+          <div style="font-size:0.74rem;color:var(--muted);line-height:1.45;margin-bottom:8px;">Mit dem Radiergummi (🧽 an der Karte) kannst du Messfehler gezielt wegwischen. Die echte Navigationskarte des Roboters bleibt dabei unverändert.</div>
+          <div class="row">
+            <button class="btn-sm" onclick="closeDrawer(); toggleDrawMode('erase');">🧽 Radiergummi</button>
+            <button class="btn-sm danger" onclick="clearErasers()">Radierungen zurücksetzen</button>
           </div>
         </div>
         <div class="box">
@@ -1615,10 +1630,12 @@ function toggleDrawMode(mode) {
   document.getElementById('btnZoneRoom').classList.toggle('active', drawMode === 'room');
   document.getElementById('btnZoneClean').classList.toggle('active', drawMode === 'clean');
   document.getElementById('btnZoneNoGo').classList.toggle('active', drawMode === 'nogo');
+  document.getElementById('btnZoneErase').classList.toggle('active', drawMode === 'erase');
   canvas.style.cursor = drawMode ? 'crosshair' : 'grab';
   if (drawMode === 'room') toast('Bereich auf der Karte aufziehen, um ihn zu beschriften');
   else if (drawMode === 'clean') toast('Rechteck für Zonen-Reinigung auf der Karte aufziehen');
   else if (drawMode === 'nogo') toast('Rechteck für Sperrzone auf der Karte aufziehen');
+  else if (drawMode === 'erase') toast('Bereich mit Messfehlern aufziehen, um ihn wegzuradieren (nur Anzeige)');
   updateZoneBar();
 }
 
@@ -1629,6 +1646,7 @@ function cancelDrawMode() {
   document.getElementById('btnZoneRoom').classList.remove('active');
   document.getElementById('btnZoneClean').classList.remove('active');
   document.getElementById('btnZoneNoGo').classList.remove('active');
+  document.getElementById('btnZoneErase').classList.remove('active');
   canvas.style.cursor = 'grab';
   updateZoneBar();
   renderFrame();
@@ -1654,6 +1672,7 @@ function renderRoomList() {
   const box = document.getElementById('roomListBox');
   const qbar = document.getElementById('roomQuickBar');
   const rooms = savedZones.map((z, idx) => ({ z, idx })).filter(x => x.z.type === 'room');
+  const visibleZones = savedZones.map((z, idx) => ({ z, idx })).filter(x => x.z.type !== 'erase');
 
   if (qbar) {
     if (!rooms.length) {
@@ -1674,12 +1693,12 @@ function renderRoomList() {
   }
 
   if (!box) return;
-  if (!savedZones.length) {
+  if (!visibleZones.length) {
     box.textContent = 'Noch keine Räume oder Sperrzonen markiert.';
     return;
   }
   let nogoNum = 0;
-  box.innerHTML = savedZones.map((z, idx) => {
+  box.innerHTML = visibleZones.map(({ z, idx }) => {
     let lbl;
     if (z.type === 'room') {
       lbl = escHtml(z.name || 'Raum');
@@ -1707,7 +1726,7 @@ async function cleanRoomIdx(idx) {
   const z = savedZones[idx];
   if (!z || z.type !== 'room') return;
   const name = z.name || 'Raum';
-  if (!confirm(`Nur den Bereich „${name}“ reinigen?`)) return;
+  if (!confirm(`Reinigung für „${name}“ starten?`)) return;
   toast(`Starte Raumreinigung: ${name}…`);
   try {
     const r = await fetch('/api/robot/zone_clean', {
@@ -1725,8 +1744,57 @@ async function deleteZoneIdx(idx) {
   await saveZonesToRobot();
   renderRoomList();
   updateZoneBar();
-  renderFrame();
+  rebuildMapView();
   toast('Markierung gelöscht');
+}
+
+async function clearErasers() {
+  savedZones = savedZones.filter(z => z.type !== 'erase');
+  await saveZonesToRobot();
+  updateZoneBar();
+  rebuildMapView();
+  toast('Radierungen zurückgesetzt');
+}
+
+let mapDespeckle = localStorage.getItem('s7_despeckle') !== '0';
+function syncDespeckleUi() {
+  const b = document.getElementById('btnDespeckle');
+  if (!b) return;
+  b.textContent = mapDespeckle ? 'An' : 'Aus';
+  b.className = mapDespeckle ? 'btn-sm pri' : 'btn-sm';
+}
+function toggleDespeckle() {
+  mapDespeckle = !mapDespeckle;
+  localStorage.setItem('s7_despeckle', mapDespeckle ? '1' : '0');
+  syncDespeckleUi();
+  rebuildMapView();
+}
+function rebuildMapView() {
+  if (lastMap && lastMap.valid) {
+    rebuildMapTexture(lastMap);
+    renderFrame();
+  } else {
+    renderFrame();
+  }
+}
+
+// Tap a labeled room on the map -> confirm -> clean only that room
+let tapStart = null;
+function handleMapTap(cx, cy) {
+  if (drawMode || canvasMode !== 'map') return;
+  const wp = screenToWorld(cx, cy);
+  if (!wp) return;
+  let best = -1, bestArea = Infinity;
+  savedZones.forEach((z, idx) => {
+    if (z.type !== 'room') return;
+    const minX = Math.min(z.x1, z.x2), maxX = Math.max(z.x1, z.x2);
+    const minY = Math.min(z.y1, z.y2), maxY = Math.max(z.y1, z.y2);
+    if (wp[0] >= minX && wp[0] <= maxX && wp[1] >= minY && wp[1] <= maxY) {
+      const area = (maxX - minX) * (maxY - minY);
+      if (area < bestArea) { bestArea = area; best = idx; }
+    }
+  });
+  if (best >= 0) cleanRoomIdx(best);
 }
 
 function updateZoneBar() {
@@ -1753,7 +1821,7 @@ async function loadZones() {
     const d = await r.json();
     savedZones = d.zones || [];
     updateZoneBar();
-    renderFrame();
+    rebuildMapView();
   } catch (e) {}
 }
 
@@ -1812,11 +1880,14 @@ canvas.addEventListener('pointerdown', (e) => {
       return;
     }
   }
+  const wasEmpty = pointers.size === 0;
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pointers.size === 1) {
     isDragging = true;
     dragStart = { x: e.clientX - cam.x, y: e.clientY - cam.y };
+    tapStart = wasEmpty ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now() } : null;
   } else if (pointers.size === 2) {
+    tapStart = null;
     isDragging = false;
     const pts = [...pointers.values()];
     pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
@@ -1854,6 +1925,11 @@ function endPointer(e) {
       if (z.type === 'clean') {
         pendingCleanZone = z;
         toast('Zone markiert – tippe „▶ Zone reinigen“');
+      } else if (z.type === 'erase') {
+        savedZones.push({ id: String(Date.now()), type: 'erase', x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2 });
+        saveZonesToRobot();
+        rebuildMapView();
+        toast('Bereich wegradiert (nur Anzeige)');
       } else if (z.type === 'room') {
         const name = (window.prompt('Name für diesen Bereich (z. B. Küche, Wohnzimmer, Esszimmer):') || '').trim();
         if (name) {
@@ -1876,6 +1952,11 @@ function endPointer(e) {
   pointers.delete(e.pointerId);
   if (pointers.size < 2) pinchStartDist = 0;
   if (pointers.size === 0) isDragging = false;
+  if (tapStart && tapStart.id === e.pointerId && e.type === 'pointerup') {
+    const moved = Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y);
+    if (moved < 8 && Date.now() - tapStart.t < 500) handleMapTap(e.clientX, e.clientY);
+  }
+  tapStart = null;
 }
 canvas.addEventListener('pointerup', endPointer);
 canvas.addEventListener('pointercancel', endPointer);
@@ -1886,10 +1967,63 @@ canvas.addEventListener('wheel', (e) => {
 canvas.addEventListener('dblclick', resetCamera);
 
 // --- SLAM Map Texture Builder ---
+// Display-only cleanup: remove tiny isolated wall specks and user-erased rectangles.
+// The robot's real navigation map is never modified.
+function cleanMapValues(binStr, w, h, m) {
+  const vals = new Int8Array(w * h);
+  for (let i = 0; i < vals.length; i++) {
+    const raw = binStr.charCodeAt(i);
+    vals[i] = raw > 127 ? raw - 256 : raw;
+  }
+  if (mapDespeckle) {
+    const seen = new Uint8Array(w * h);
+    const stack = new Int32Array(w * h);
+    for (let start = 0; start < vals.length; start++) {
+      if (seen[start] || vals[start] < 50) continue;
+      let sp = 0, n = 0;
+      const comp = [];
+      stack[sp++] = start;
+      seen[start] = 1;
+      while (sp > 0) {
+        const p = stack[--sp];
+        n++;
+        if (n <= 4) comp.push(p);
+        const px = p % w, py = (p / w) | 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            const nx = px + dx, ny = py + dy;
+            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+            const q = ny * w + nx;
+            if (!seen[q] && vals[q] >= 50) { seen[q] = 1; stack[sp++] = q; }
+          }
+        }
+      }
+      if (n <= 3) comp.forEach(p => { vals[p] = 0; });
+    }
+  }
+  savedZones.forEach(z => {
+    if (z.type !== 'erase') return;
+    const gx1 = Math.floor((Math.min(z.x1, z.x2) - m.origin_x) / m.resolution);
+    const gx2 = Math.ceil((Math.max(z.x1, z.x2) - m.origin_x) / m.resolution);
+    const gy1 = Math.floor((Math.min(z.y1, z.y2) - m.origin_y) / m.resolution);
+    const gy2 = Math.ceil((Math.max(z.y1, z.y2) - m.origin_y) / m.resolution);
+    for (let gy = Math.max(0, gy1); gy <= Math.min(h - 1, gy2); gy++) {
+      for (let gx = Math.max(0, gx1); gx <= Math.min(w - 1, gx2); gx++) {
+        const i = gy * w + gx;
+        if (vals[i] >= 50) vals[i] = 0;
+      }
+    }
+  });
+  return vals;
+}
+
 function rebuildMapTexture(m) {
   if (!m || !m.valid || !m.data_b64) return;
+  syncDespeckleUi();
   const binStr = atob(m.data_b64);
   const w = m.width, h = m.height;
+  const cleaned = cleanMapValues(binStr, w, h, m);
   let minX = w, minY = h, maxX = 0, maxY = 0;
   for (let y = 0; y < h; y++) {
     const row = y * w;
@@ -1927,8 +2061,7 @@ function rebuildMapTexture(m) {
     const row = sy * w;
     for (let x = 0; x < bw; x++) {
       const sx = minX + x;
-      const raw = binStr.charCodeAt(row + sx);
-      const val = raw > 127 ? raw - 256 : raw;
+      const val = cleaned[row + sx];
       const i = (y * bw + x) * 4;
       if (val < 0) {
         px[i+3] = 0; // transparent unknown
@@ -2070,6 +2203,13 @@ function drawSlamView(vw, vh) {
         ctx.textBaseline = 'middle';
         ctx.fillText(z.name, px, py + 0.5);
       }
+    } else if (z.type === 'erase') {
+      ctx.fillStyle = 'rgba(120, 120, 120, 0.15)';
+      ctx.strokeStyle = '#78716c';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeRect(rx, ry, rw, rh);
     } else if (z.type === 'nogo') {
       ctx.fillStyle = 'rgba(201, 74, 74, 0.22)';
       ctx.strokeStyle = '#c94a4a';
@@ -2106,7 +2246,7 @@ function drawSlamView(vw, vh) {
   // Draw room labels underneath No-Go and Clean zones
   savedZones.filter(z => z.type === 'room').forEach(z => drawZoneRect(z, false, 0));
   let nogoIdx = 0;
-  savedZones.filter(z => z.type !== 'room').forEach(z => {
+  savedZones.filter(z => z.type === 'nogo' || z.type === 'clean').forEach(z => {
     nogoIdx++;
     drawZoneRect(z, false, nogoIdx);
   });
