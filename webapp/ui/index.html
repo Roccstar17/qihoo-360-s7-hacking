@@ -838,6 +838,8 @@
             <button class="seg-btn" id="fan-turbo" onclick="setFanLevel('turbo')">Turbo</button>
           </div>
         </div>
+
+        <div id="roomQuickBar" style="display:none;align-items:center;gap:6px;overflow-x:auto;padding-top:2px;scrollbar-width:none;"></div>
       </div>
 
       <!-- VIEW 2: MANUAL RC CONTROL (with Live Map/Radar visible above) -->
@@ -1650,6 +1652,27 @@ function escHtml(s) {
 
 function renderRoomList() {
   const box = document.getElementById('roomListBox');
+  const qbar = document.getElementById('roomQuickBar');
+  const rooms = savedZones.map((z, idx) => ({ z, idx })).filter(x => x.z.type === 'room');
+
+  if (qbar) {
+    if (!rooms.length) {
+      qbar.style.display = 'none';
+      qbar.innerHTML = '';
+    } else {
+      qbar.style.display = 'flex';
+      qbar.innerHTML = `<span class="seg-label" style="flex-shrink:0;">Raum</span>` + rooms.map(({ z, idx }) => {
+        const lbl = escHtml(z.name || 'Raum');
+        const rawCol = String(z.color || '#2d8a61');
+        const dot = /^#[0-9a-fA-F]{3,8}$/.test(rawCol) ? rawCol : '#2d8a61';
+        return `<button class="btn-sm" style="flex-shrink:0;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;" onclick="cleanRoomIdx(${idx})" title="Nur ${lbl} reinigen">
+          <span style="width:8px;height:8px;border-radius:50%;background:${dot};display:inline-block;"></span>
+          <span>${lbl}</span>
+        </button>`;
+      }).join('');
+    }
+  }
+
   if (!box) return;
   if (!savedZones.length) {
     box.textContent = 'Noch keine Räume oder Sperrzonen markiert.';
@@ -1666,14 +1689,35 @@ function renderRoomList() {
     }
     const rawCol = z.type === 'room' ? String(z.color || '#2d8a61') : '#c94a4a';
     const dot = /^#[0-9a-fA-F]{3,8}$/.test(rawCol) ? rawCol : '#2d8a61';
+    const playBtn = z.type === 'room' ? `<button class="btn-sm good" onclick="closeDrawer(); cleanRoomIdx(${idx})">▶ Reinigen</button>` : '';
     return `<div class="lcm-item" style="font-family:inherit;">
       <span style="display:flex;align-items:center;gap:8px;">
         <span style="width:11px;height:11px;border-radius:50%;background:${dot};display:inline-block;"></span>
         <strong>${lbl}</strong>
       </span>
-      <button class="btn-sm danger" onclick="deleteZoneIdx(${idx})">✕</button>
+      <span style="display:flex;gap:5px;">
+        ${playBtn}
+        <button class="btn-sm danger" onclick="deleteZoneIdx(${idx})">✕</button>
+      </span>
     </div>`;
   }).join('');
+}
+
+async function cleanRoomIdx(idx) {
+  const z = savedZones[idx];
+  if (!z || z.type !== 'room') return;
+  const name = z.name || 'Raum';
+  if (!confirm(`Nur den Bereich „${name}“ reinigen?`)) return;
+  toast(`Starte Raumreinigung: ${name}…`);
+  try {
+    const r = await fetch('/api/robot/zone_clean', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2 })
+    });
+    const d = await r.json();
+    toast(d.ok ? `Reinige „${name}“` : ('Fehler: ' + (d.error || 'unbekannt')));
+  } catch (e) { toast('Verbindungsfehler'); }
 }
 
 async function deleteZoneIdx(idx) {
