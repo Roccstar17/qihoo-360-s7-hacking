@@ -2,7 +2,7 @@
 
 Root access via MaskROM, hardware documentation, and reverse engineering notes for the **Qihoo 360 S7** robot vacuum (Rockchip RK3308).
 
-> **Note:** The root instructions below are intentionally kept separate from the custom OS, MCU protocol, and dashboard notes in [`docs/`](docs/). If you only want root access or a full flash backup, you only need this README.
+> **Note:** The root instructions below are intentionally kept separate from the custom OS, MCU protocol, and local webapp in [`docs/`](docs/) and [`webapp/`](webapp/). If you only want root access or a full flash backup, you only need this README.
 
 ## Table of Contents
 
@@ -79,9 +79,12 @@ Keep this backup safe and do not share it publicly (it contains device-specific 
 
 > **Important caveat (`0xCC` padding & irreversible `rootfs` overwrite):** Depending on the Rockchip FTL state in MaskROM mode, `rkdeveloptool rl` may return `0xCC` bytes for certain partitions (on our unit, `rootfs`, `app`, and `userdata` read as `0xCC` in MaskROM mode). **Verify your dump (`hexdump` / `strings`) before flashing Step 6!** If `rootfs` in your MaskROM dump is `0xCC`, flashing a custom `rootfs` to `0x12000` will **permanently overwrite the stock `rootfs`** without a restorable backup (as happened on our unit; if you want to preserve the stock `rootfs`, boot an initramfs / recovery shell first and dump `/dev/rknand0p6` via `dd`). Once you have a live root shell on the robot, dump all remaining `/dev/rknand0p*` partitions directly via `dd` to obtain complete, FTL-resolved backups (including `07_app.img` and `08_mp3.img`).
 
-### Step 6: Flash a custom `rootfs`
+### Step 6: Get persistent root / SSH access (`rootfs`)
 
-MaskROM gives you low-level flash access, not a Linux shell. To gain persistent root access, flash a custom AArch64 `ext4` root filesystem image (for example, Alpine Linux 3.20 with `dropbear` SSH, `wpa_supplicant`, and a serial `getty` on `ttyS2` at `1500000` baud) to the `rootfs` partition (`0x12000`, max size `0x8000` sectors = 16 MiB).
+MaskROM gives you low-level USB flash access, not a running Linux root shell. To gain persistent root/SSH access after rebooting, you have two options:
+
+- **Option A – Patch the stock `rootfs` (likely possible, untested here):** If you obtained a valid, non-`0xCC` dump of the stock `rootfs` (`/dev/rknand0p6`) as described in the caveat above, you can likely keep the stock OS and simply add an SSH server (`dropbear`) / root password or SSH key to it before flashing it back.
+- **Option B – Flash a custom `rootfs` (what we did):** Because our MaskROM dump returned `0xCC` for `rootfs` and we could not read the original stock `rootfs`, we replaced it with a minimal custom AArch64 `ext4` root filesystem (Alpine Linux 3.20 with `dropbear` SSH, `wpa_supplicant`, and a serial `getty` on `ttyS2` at `1500000` baud) flashed to the `rootfs` partition (`0x12000`, max size `0x8000` sectors = 16 MiB).
 
 Verify the partition offset with `rkdeveloptool ppt` and ensure your image is smaller than 16 MiB before flashing:
 
